@@ -1,269 +1,46 @@
-import {
-    d3,
-    data,
-    summarizeRows,
-    setEmptyState,
-    chartWidth,
-    numberFormat,
-    annotationLabels,
-    attachTooltip,
-    revealChart,
-    clearChart,
-    animateMarks
-} from "./state.js";
+import { d3, filters, attachTooltip } from './state.js';
+import { endpointGroups, frame, horizontalAxis, marks, signed, count } from './roadUserCharts.js';
 
+let view = 'change';
+export function setPriorityView(next) { view = next === 'endpoints' ? 'endpoints' : 'change'; renderNationalTrend(); }
 export function renderNationalTrend() {
-    const container = document.getElementById("national-chart");
-    const empty = document.getElementById("national-empty");
-    clearChart(container);
-
-    const allYearly = summarizeRows(data.national, (row) => row.year)
-        .map((row) => ({ year: row.key, ...row }))
-        .sort((a, b) => a.year - b.year);
-
-    const yearly = allYearly.filter((row) => row.value !== null);
-
-    if (!yearly.length) {
-        setEmptyState(empty, "No national trend data is available.", true);
-        return;
+    const all = endpointGroups();
+    const rows = all.filter(r => r.change != null).sort((a,b) => b.change - a.change);
+    const { svg, width, height } = frame('national-chart', Math.max(380, rows.length * 46 + 90),
+        view === 'change' ? `Change in hospitalisations by road user, 2011 to ${filters.year}` : `Road-user hospitalisations in 2011 and ${filters.year}`);
+    document.querySelectorAll('[data-priority-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.priorityView === view)));
+    const missing = all.length - rows.length;
+    document.getElementById('priority-chart-note').textContent = `${view === 'change' ? 'Bar length shows absolute change since 2011. Orange highlights cyclists; other groups are blue.' : `Open circles show 2011; filled circles show ${filters.year}. Orange highlights cyclists. Connecting segments compare endpoints, not annual trends.`}${missing ? ` ${missing} group(s) have unknown endpoints and are omitted.` : ''}`;
+    if (!rows.length) return;
+    const margin = { top: 20, right: view === 'change' ? 75 : 48, bottom: 65, left: width < 550 ? 126 : 190 };
+    const y = d3.scaleBand().domain(rows.map(r => r.user)).range([margin.top, height - margin.bottom]).padding(0.36);
+    const low = view === 'change' ? Math.min(0, d3.min(rows,r=>r.change)) : 0;
+    const high = view === 'change' ? Math.max(0,d3.max(rows,r=>r.change)) : d3.max(rows,r=>Math.max(r.before,r.after));
+    const x = d3.scaleLinear().domain(low === high ? [-1,1] : [low * 1.12, high * 1.14]).nice().range([margin.left, width - margin.right]);
+    horizontalAxis(svg, x, height - margin.bottom, width, margin, view === 'change' ? 'Change in recorded hospitalisations' : 'Recorded hospitalisations');
+    const short = u => u.replace('Heavy transport occupant','Heavy transport').replace('Pick-up truck or van occupant','Pick-up / van').replace('Car occupant','Car occupants').replace('Bus occupant','Bus occupants');
+    svg.append('g').attr('class','axis').attr('transform',`translate(${margin.left - 10},0)`)
+        .call(d3.axisLeft(y).tickSize(0).tickFormat(short)).call(g=>g.select('.domain').remove());
+    const color = r => r.user === 'Pedal cyclist' ? 'var(--chart-secondary)' : 'var(--chart-primary)';
+    const label = r => `${r.user}: ${count(r.before)} in 2011; ${count(r.after)} in ${filters.year}; change ${signed(r.change)} hospitalisations`;
+    if (view === 'change') {
+        svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',margin.top).attr('y2',height-margin.bottom).attr('stroke','var(--chart-text)');
+        const bars = svg.selectAll('rect.change').data(rows).join('rect')
+            .attr('x',r=>x(Math.min(0,r.change))).attr('y',r=>y(r.user)).attr('width',r=>Math.abs(x(r.change)-x(0)))
+            .attr('height',y.bandwidth()).attr('fill',color).attr('rx',3);
+        marks(bars,label);
+        svg.selectAll('text.value').data(rows).join('text').attr('class','story-value')
+            .attr('x',r=>r.change<0?x(0)+6:x(r.change)+6).attr('y',r=>y(r.user)+y.bandwidth()/2+4)
+            .attr('text-anchor','start').text(r=>signed(r.change));
+    } else {
+        svg.selectAll('line.endpoint').data(rows).join('line').attr('x1',r=>x(r.before)).attr('x2',r=>x(r.after))
+            .attr('y1',r=>y(r.user)+y.bandwidth()/2).attr('y2',r=>y(r.user)+y.bandwidth()/2).attr('stroke',color).attr('stroke-width',3);
+        const before = svg.selectAll('circle.before').data(rows).join('circle').attr('cx',r=>x(r.before)).attr('cy',r=>y(r.user)+y.bandwidth()/2)
+            .attr('r',6).attr('fill','var(--surface)').attr('stroke',color).attr('stroke-width',2);
+        const after = svg.selectAll('circle.after').data(rows).join('circle').attr('cx',r=>x(r.after)).attr('cy',r=>y(r.user)+y.bandwidth()/2)
+            .attr('r',6).attr('fill',color).attr('stroke','var(--surface)').attr('stroke-width',1);
+        marks(before,r=>`${label(r)}; 2011 point`); marks(after,r=>`${label(r)}; ${filters.year} point`);
+        // Native SVG titles also expose exact endpoints without depending on hover.
+        before.append('title').text(r=>`2011: ${count(r.before)}`); after.append('title').text(r=>`${filters.year}: ${count(r.after)}`);
     }
-
-    setEmptyState(empty, "", false);
-
-    const width = chartWidth(container);
-    const height = 350;
-    const margin = { top: 78, right: 32, bottom: 44, left: 72 };
-
-    const minYear = d3.min(allYearly, (row) => row.year);
-    const maxYear = d3.max(allYearly, (row) => row.year);
-
-    const rankedYears = yearly.filter((row) => !row.suppressedCount);
-    const topYears = new Set(
-        [...rankedYears]
-            .sort((a, b) => b.value - a.value)
-            .slice(0, 5)
-            .map((row) => row.year)
-    );
-
-    const svg = d3.select(container)
-        .append("svg")
-        .attr("viewBox", `0 0 ${width} ${height}`)
-        .attr("role", "img")
-        .attr(
-            "aria-label",
-            `Line chart of national recorded hospitalisations by year, ${minYear} to ${maxYear}; the five highest years have larger outlined markers`
-        );
-
-    const x = d3.scaleLinear()
-        .domain(
-            minYear === maxYear
-                ? [minYear - 1, maxYear + 1]
-                : [minYear, maxYear]
-        )
-        .range([margin.left, width - margin.right]);
-
-    const y = d3.scaleLinear()
-        .domain([0, (d3.max(yearly, (row) => row.value) || 1) * 1.12])
-        .nice()
-        .range([height - margin.bottom, margin.top]);
-
-    const tickStep = Math.max(
-        1,
-        Math.ceil(
-            (maxYear - minYear) /
-            Math.max(
-                1,
-                Math.floor((width - margin.left - margin.right) / 65)
-            )
-        )
-    );
-
-    const tickYears = allYearly
-        .map((row) => row.year)
-        .filter(
-            (year) =>
-                (year - minYear) % tickStep === 0 ||
-                year === maxYear
-        );
-
-    svg.append("g")
-        .attr("class", "grid")
-        .attr("transform", `translate(${margin.left},0)`)
-        .call(
-            d3.axisLeft(y)
-                .ticks(5)
-                .tickSize(-(width - margin.left - margin.right))
-                .tickFormat("")
-        );
-
-    svg.append("g")
-        .attr("class", "axis")
-        .attr("transform", `translate(0,${height - margin.bottom})`)
-        .call(
-            d3.axisBottom(x)
-                .tickValues(tickYears)
-                .tickFormat(d3.format("d"))
-        );
-
-    svg.append("g")
-        .attr("class", "axis")
-        .attr("transform", `translate(${margin.left},0)`)
-        .call(
-            d3.axisLeft(y)
-                .ticks(5)
-                .tickFormat((value) => numberFormat.format(value))
-        );
-
-    svg.append("text")
-        .attr("transform", "rotate(-90)")
-        .attr("x", -(margin.top + height - margin.bottom) / 2)
-        .attr("y", 15)
-        .attr("text-anchor", "middle")
-        .text("Hospitalised injuries");
-
-    Object.entries(annotationLabels).forEach(([yearText, note], index) => {
-        const year = Number(yearText);
-        const row = yearly.find((item) => item.year === year);
-
-        if (!row) return;
-
-        const center = x(year);
-
-        const group = svg.append("g")
-            .attr("class", "focusable-mark annotation-group")
-            .attr("tabindex", 0)
-            .attr("role", "img")
-            .attr(
-                "aria-keyshortcuts",
-                "ArrowUp ArrowDown ArrowLeft ArrowRight"
-            )
-            .attr("aria-label", `${year}: ${note}`);
-
-        group.append("line")
-            .attr("class", "annotation-line")
-            .attr("x1", center)
-            .attr("x2", center)
-            .attr("y1", margin.top - 12)
-            .attr("y2", height - margin.bottom);
-
-        const annotationX = Math.max(
-            margin.left,
-            Math.min(width - margin.right, center)
-        );
-
-        group.append("text")
-            .attr("class", "annotation-label")
-            .attr("x", annotationX)
-            .attr("y", index ? 44 : 24)
-            .attr(
-                "text-anchor",
-                width < 600 ? (index ? "end" : "start") : "middle"
-            )
-            .text(
-                index
-                    ? "NEW SOUTH WALES: JUN 2017"
-                    : "VICTORIA: 2012"
-            );
-
-        attachTooltip(
-            group,
-            () => `${year}: ${note}. Interpret the series break with care.`
-        );
-    });
-
-    // Leave a gap where an annual total is missing.
-    const byYear = new Map(
-        allYearly.map((row) => [row.year, row])
-    );
-
-    const series = d3.range(minYear, maxYear + 1)
-        .map((year) => byYear.get(year) || { year, value: null });
-
-    const line = d3.line()
-        .defined((row) => row.value !== null)
-        .x((row) => x(row.year))
-        .y((row) => y(row.value));
-
-    svg.append("path")
-        .datum(series)
-        .attr("class", "series-line national-line")
-        .attr("fill", "none")
-        .attr("stroke", "var(--chart-primary)")
-        .attr("stroke-width", 3)
-        .attr("d", line);
-
-    const label = (row) =>
-        `${row.year}: ${numberFormat.format(row.value)} hospitalised injuries nationally` +
-        (topYears.has(row.year)
-            ? "; one of the five highest years"
-            : "") +
-        (row.suppressedCount
-            ? `; known subtotal, ${row.suppressedCount} suppressed or missing values excluded`
-            : "");
-
-    const points = svg.selectAll(".national-point")
-        .data(yearly)
-        .join("circle")
-        .attr(
-            "class",
-            (row) =>
-                `series-point focusable-mark national-point${
-                    topYears.has(row.year) ? " is-top-year" : ""
-                }`
-        )
-        .attr("tabindex", 0)
-        .attr("role", "img")
-        .attr("data-mark", (row) => row.year)
-        .attr(
-            "aria-keyshortcuts",
-            "ArrowUp ArrowDown ArrowLeft ArrowRight"
-        )
-        .attr("aria-label", label)
-        .attr("cx", (row) => x(row.year))
-        .attr("cy", (row) => y(row.value))
-        .attr("r", (row) => topYears.has(row.year) ? 6 : 4.5)
-        .attr(
-            "fill",
-            (row) => topYears.has(row.year)
-                ? "var(--surface)"
-                : "var(--chart-primary)"
-        )
-        .attr(
-            "stroke",
-            (row) => topYears.has(row.year)
-                ? "var(--series-orange)"
-                : "var(--surface)"
-        )
-        .attr(
-            "stroke-width",
-            (row) => topYears.has(row.year) ? 2.5 : 1.6
-        );
-
-    attachTooltip(points, label);
-    animateMarks(points);
-
-    const labelledYears = width < 700
-        ? yearly.filter(
-            (row) => row.year === minYear || row.year === maxYear
-        )
-        : yearly;
-
-    svg.selectAll(".national-value")
-        .data(labelledYears)
-        .join("text")
-        .attr("class", "bar-value national-value")
-        .attr("x", (row) => x(row.year))
-        .attr("y", (row) => y(row.value) - 13)
-        .attr(
-            "text-anchor",
-            (row) => row.year === minYear
-                ? "start"
-                : row.year === maxYear
-                    ? "end"
-                    : "middle"
-        )
-        .attr("pointer-events", "none")
-        .text((row) => numberFormat.format(row.value));
-
-    revealChart(svg);
 }

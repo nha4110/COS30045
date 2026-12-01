@@ -1,100 +1,58 @@
-import {
-    FILES,
-    data,
-    loadDataset,
-    setStatus,
-    updateFilters,
-    initializeTheme,
-    bindFilterListeners,
-    handleChartArrowNavigation,
-    hideTooltip
-} from "./modules/state.js";
-import { renderNationalTrend } from "./modules/nationalChart.js";
-import { renderDemographics } from "./modules/demographicsCharts.js";
-import {
-    updateSummary,
-    renderRoadUserBars,
-    renderRoadUserTrends
-} from "./modules/roadUserCharts.js";
-import { renderRoadUserComposition } from "./modules/supplementaryCharts.js";
+import { FILES, data, filters, d3, parseRows, loadDataset, setStatus, initializeTheme, handleChartArrowNavigation, hideTooltip } from './modules/state.js';
+import { renderNationalTrend, setPriorityView } from './modules/nationalChart.js';
+import { renderDemographics, setAgeView } from './modules/demographicsCharts.js';
+import { updateSummary, renderRoadUserBars } from './modules/roadUserCharts.js';
+import { renderRoadUserComposition } from './modules/supplementaryCharts.js';
 
+function renderStory() { hideTooltip(); updateSummary(); renderNationalTrend(); renderRoadUserBars(); }
 function renderAll() {
-    hideTooltip();
-    updateSummary();
-    renderNationalTrend();
-    renderDemographics();
-    renderRoadUserBars();
-    renderRoadUserTrends();
-    renderRoadUserComposition();
+    // A failure in a supplementary chart must not prevent the main story from drawing.
+    for (const [name, render] of [['Road-user comparison', renderStory], ['Age comparison', renderDemographics], ['Jurisdiction charts', renderRoadUserComposition]]) {
+        try { render(); } catch (error) { reportError(`${name}: ${error.message}`); }
+    }
 }
-
-function renderComparisonYear() {
-    hideTooltip();
-    updateSummary();
-    renderRoadUserBars();
-    renderRoadUserTrends();
+function reportError(message) {
+    const status = document.getElementById('data-status');
+    status.hidden = false;
+    status.textContent = `Chart notice: ${message}`;
+    console.error(message);
 }
-
-function renderRoadUser() {
-    hideTooltip();
-    updateSummary();
-    renderDemographics();
-    renderRoadUserBars();
-    renderRoadUserTrends();
+async function loadStoryDataset(kind, path) {
+    const snapshot = window.ROAD_STORY_CSVS?.[path];
+    if (location.protocol === 'file:' && snapshot != null) return parseRows(d3.csvParse(snapshot), kind);
+    try { return await loadDataset(kind, path); }
+    catch (error) {
+        if (snapshot != null) return parseRows(d3.csvParse(snapshot), kind);
+        throw error;
+    }
 }
-
-function renderJurisdiction() {
-    hideTooltip();
-    renderRoadUserComposition();
+function populate(select, years) {
+    select.replaceChildren(...years.map(year=>new Option(String(year),String(year))));
+    select.value=String(years.at(-1)||'');
 }
-
-function renderDemographicYear() {
-    hideTooltip();
-    renderDemographics();
-}
-
 async function start() {
     initializeTheme(renderAll);
-    document.addEventListener("keydown", handleChartArrowNavigation);
-    bindFilterListeners({
-        onYear: renderComparisonYear,
-        onState: renderJurisdiction,
-        onUser: renderRoadUser,
-        onDemographicYear: renderDemographicYear,
-        onReset: renderAll
-    });
-    // Filters stay in their story sections; do not create the floating contextual bar.
-
-    const results = await Promise.all(Object.entries(FILES).map(async ([kind, path]) => {
-        try {
-            return { kind, rows: await loadDataset(kind, path) };
-        } catch (error) {
-            return { kind, error };
-        }
+    document.addEventListener('keydown',handleChartArrowNavigation);
+    const results=await Promise.all(Object.entries(FILES).map(async([kind,path])=>{
+        try { return {kind,rows:await loadStoryDataset(kind,path)}; } catch(error) {return {kind,error};}
     }));
-    const messages = [];
-    results.forEach((result) => {
-        if (result.error) {
-            messages.push(`${FILES[result.kind]} could not be loaded: ${result.error.message}`);
-            return;
-        }
-        data[result.kind] = result.rows;
-        if (!result.rows.length) messages.push(`${FILES[result.kind]} contains no usable records.`);
-    });
-
-    const suppressedStateRows = data.state.filter((row) => row.suppressed).length;
-    document.getElementById("supplementary-data-status").textContent =
-        `Across the complete state CSV, ${suppressedStateRows} records are suppressed. They remain unknown, not zero. The visible selection may contain fewer suppressed records.`;
-
+    const messages=[];
+    for(const result of results) {
+        if(result.error) messages.push(`${FILES[result.kind]} could not be loaded: ${result.error.message}`);
+        else {data[result.kind]=result.rows; if(!result.rows.length)messages.push(`${FILES[result.kind]} contains no usable records.`);}
+    }
     setStatus(messages);
-    updateFilters();
+    const comparison=document.getElementById('year-filter'),ageYear=document.getElementById('demographic-year-filter');
+    populate(comparison,[...new Set(data.national.map(r=>r.year))].filter(y=>y>2011).sort((a,b)=>a-b));
+    populate(ageYear,[...new Set(data.demographic.map(r=>r.year))].sort((a,b)=>a-b));
+    filters.year=comparison.value; filters.demographicYear=ageYear.value; filters.user='Pedal cyclist';
+    comparison.addEventListener('change',()=>{filters.year=comparison.value;renderStory();});
+    ageYear.addEventListener('change',()=>{filters.demographicYear=ageYear.value;hideTooltip();renderDemographics();});
+    document.querySelectorAll('[data-priority-view]').forEach(button=>button.addEventListener('click',()=>{hideTooltip();setPriorityView(button.dataset.priorityView);}));
+    document.querySelectorAll('[data-age-view]').forEach(button=>button.addEventListener('click',()=>{hideTooltip();setAgeView(button.dataset.ageView);}));
     renderAll();
-
-    let resizeTimer;
-    window.addEventListener("resize", () => {
-        window.clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(renderAll, 160);
-    }, { passive: true });
+    window.ROAD_STORY_READY = true;
+    let timer;
+    window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(renderAll,160);},{passive:true});
 }
-
-start();
+start().catch(error => reportError(error.message));

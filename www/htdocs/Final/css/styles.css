@@ -2343,3 +2343,132 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
         padding: 0.7rem;
     }
 }
+/* Story revision. Selectors are scoped so the jurisdiction section keeps its existing styling. */
+.action-intro { max-width: 1060px; margin-inline: auto; padding-bottom: 1.8rem; }
+.action-intro h1 { max-width: 950px; margin-inline: auto; }
+.action-intro .intro-copy { max-width: 880px; }
+.action-intro .audience-note { color: var(--muted); max-width: 840px; margin: 1rem auto; text-align: center; line-height: 1.65; }
+.story-jumps { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-top: 1.4rem; }
+.story-jumps a { padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 999px; color: var(--teal); background: var(--surface); font-weight: 650; text-decoration: none; }
+.action-story { padding: 1.4rem 0 2rem; border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
+.action-story .chapter-heading { margin: 0 auto 1.5rem; max-width: 1000px; }
+.action-story .chapter-heading h2 { font-size: clamp(1.7rem, 3vw, 2.65rem); line-height: 1.18; letter-spacing: -.025em; }
+.action-story .chapter-deck { max-width: 850px; margin: .8rem auto 0; line-height: 1.65; }
+.action-story .story-chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(14px, 2.5vw, 30px); box-shadow: var(--shadow-card); }
+.action-story .story-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.action-story .story-select { display: grid; gap: .4rem; color: var(--ink); font-size: .9rem; font-weight: 650; min-width: 165px; }
+.action-story .story-select select { appearance: auto; min-height: 44px; padding: .6rem .8rem; background: var(--surface); color: var(--ink); border: 1px solid var(--control-border); border-radius: 8px; font: inherit; }
+.action-story .view-switch { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; background: var(--canvas); border: 1px solid var(--line); border-radius: 10px; }
+.action-story .view-switch button { padding: .65rem .9rem; min-height: 44px; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 7px; font: inherit; font-weight: 650; cursor: pointer; }
+.action-story .view-switch button[aria-pressed="true"] { background: var(--surface); border-color: var(--chart-primary); color: var(--chart-primary); }
+.action-story .view-switch button:focus-visible, .action-story select:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.action-story .story-metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1.4rem 0; border-block: 1px solid var(--line); padding-block: 1.2rem; }
+.action-story .story-metrics > div { display: grid; gap: .4rem; }
+.action-story .story-metrics > div > span:last-child { color: var(--muted); font-size: .88rem; }
+.action-story .story-stat { color: var(--navy); font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 750; letter-spacing: -.025em; }
+.action-story .story-period { color: var(--teal); font-size: 1.2rem; font-weight: 700; padding-top: .4rem; }
+.action-story .story-chart { min-height: 0; padding: 0; margin: 1rem 0; overflow: visible; }
+.action-story .story-chart > svg { width: 100%; height: auto; max-height: none; display: block; }
+.action-story .story-chart .story-value { fill: var(--ink); font-size: 12px; font-weight: 650; }
+.action-story .story-chart .story-axis-label { fill: var(--muted); font-size: 12px; }
+.action-story .story-chart .axis text { font-size: 12px; fill: var(--chart-text); }
+.action-story .story-chart .grid line { stroke: var(--chart-grid); }
+.action-story .story-mark:focus { outline: none; stroke: var(--focus-ring); stroke-width: 3; }
+.action-story .story-mark:hover { filter: brightness(.9); }
+.action-story .finding-action-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 1rem; margin-top: 1rem; }
+.action-story .finding-action-grid > section { border: 1px solid var(--line); border-radius: 13px; padding: 1.3rem; background: var(--surface); }
+.action-story .finding-action-grid .solution-card { border-color: var(--card-accent-border); background: var(--card-accent-background); }
+.action-story .card-kicker { color: var(--teal); font-size: .72rem; font-weight: 750; letter-spacing: .1em; margin: 0 0 .65rem; }
+.action-story .problem-card .card-kicker { color: var(--chart-secondary); }
+.action-story h3 { color: var(--navy); font-size: 1.12rem; line-height: 1.35; margin: 0 0 .7rem; }
+.action-story .finding-action-grid p:not(.card-kicker), .action-story .age-evidence-card p:not(.card-kicker), .action-story .pilot-callout p { font-size: .93rem; line-height: 1.7; margin: .6rem 0 0; color: var(--ink); }
+.action-story .evidence-text { border-top: 1px solid var(--line); padding-top: .8rem; }
+.action-story .evidence-link { display: inline-block; margin-top: .85rem; color: var(--teal); font-size: .9rem; font-weight: 650; text-underline-offset: 3px; }
+.action-story .finding-action-grid p.evidence-limit, .action-story .age-evidence-card p.evidence-limit { font-size: .8rem; color: var(--muted); }
+.action-story .source-note { margin-top: .7rem; line-height: 1.6; font-size: .8rem; color: var(--muted); }
+.action-story .apa-citation { color: var(--teal); text-underline-offset: 3px; }
+.action-story .story-transition { margin: 1.3rem 0 0; color: var(--teal); font-weight: 600; font-size: .93rem; }
+.action-story .story-chart-topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.action-story .period-chip { color: var(--teal); border: 1px solid var(--card-accent-border); background: var(--card-accent-background); padding: .5rem .8rem; border-radius: 999px; font-size: .85rem; }
+.action-story .story-legend { display: flex; gap: 1.5rem; margin: 1.1rem 0; font-size: .9rem; color: var(--muted); }
+.action-story .story-legend > span { display: inline-flex; align-items: center; gap: .5rem; }
+.action-story .story-legend i { display: inline-block; width: 18px; height: 11px; border-radius: 2px; }
+.action-story .legend-baseline { background: var(--chart-primary); }
+.action-story .legend-current { background: var(--chart-secondary); }
+.action-story .age-evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.action-story .age-evidence-card { border: 1px solid var(--line); border-radius: 13px; padding: 1.3rem; background: var(--surface); }
+.action-story .pilot-callout { border-left: 4px solid var(--teal); padding: 1.2rem 1.4rem; margin-top: 1rem; background: var(--card-accent-background); border-radius: 0 10px 10px 0; }
+.story-references { margin: 2.5rem 0; }
+.story-references .reference-list { padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; }
+.story-references .reference-list p { margin: 0 0 1.2rem 2rem; text-indent: -2rem; line-height: 1.8; font-size: .9rem; overflow-wrap: anywhere; scroll-margin-top: 100px; }
+.story-references .reference-list p:last-child { margin-bottom: 0; }
+.story-references a { color: var(--teal); }
+.story-references p:target { background: var(--card-accent-background); outline: 2px solid var(--card-accent-border); }
+@media (max-width: 900px) {
+    .action-story .finding-action-grid { grid-template-columns: 1fr 1fr; }
+    .action-story .finding-action-grid .solution-card { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+    .action-story .finding-action-grid, .action-story .age-evidence-grid { grid-template-columns: 1fr; }
+    .action-story .finding-action-grid .solution-card { grid-column: auto; }
+    .action-story .story-metrics { grid-template-columns: 1fr 1fr; }
+    .action-story .story-metrics > div:last-child { grid-column: 1 / -1; }
+    .action-story .story-select { width: 100%; }
+    .action-story .view-switch { width: 100%; }
+    .action-story .view-switch button { flex: 1; font-size: .82rem; }
+    .action-story .story-chart { overflow-x: auto; }
+    .action-story .story-chart > svg { min-width: 0; }
+    .action-story .story-controls { gap: .7rem; }
+    .story-jumps a { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .action-story *, .action-intro * { scroll-behavior: auto; } }
+/* Age composition and the two-state investigation. */
+#cyclist-dashboard .age-donut-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
+#cyclist-dashboard .age-donut-caption { color: var(--muted); font-size: .9rem; line-height: 1.65; margin: .9rem 0 0; }
+#cyclist-dashboard .age-donut-legend { display: grid; gap: .55rem; padding: 1rem 0; }
+#cyclist-dashboard .donut-legend-item { display: flex; align-items: center; gap: .8rem; width: 100%; text-align: left; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem; font: inherit; cursor: pointer; }
+#cyclist-dashboard .donut-legend-item[data-active="true"], #cyclist-dashboard .donut-legend-item:hover { border-color: var(--teal); background: var(--card-accent-background); }
+#cyclist-dashboard .donut-legend-item:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+#cyclist-dashboard .donut-legend-swatch { width: 15px; height: 15px; border-radius: 4px; flex: 0 0 15px; }
+#cyclist-dashboard .donut-legend-description { display: grid; gap: .3rem; flex: 1; min-width: 0; }
+#cyclist-dashboard .donut-legend-label { font-size: .95rem; font-weight: 650; }
+#cyclist-dashboard .donut-legend-count { font-size: .83rem; color: var(--muted); }
+#cyclist-dashboard .donut-legend-percent { font-size: 1.05rem; font-weight: 750; }
+#cyclist-dashboard .donut-center-value { fill: var(--ink); font-size: 32px; font-weight: 750; }
+#cyclist-dashboard .donut-center-label { fill: var(--muted); font-size: 13px; }
+#cyclist-dashboard .donut-center-year { fill: var(--muted); font-size: 12px; }
+#cyclist-dashboard .donut-slice-share { fill: #fff; font-size: 13px; font-weight: 750; }
+#cyclist-dashboard .age-donut-slice:focus { stroke: var(--ink); stroke-width: 4px; }
+#supplementary.state-story { --state-context: #d4dde3; }
+[data-theme="dark"] #supplementary.state-story { --state-context: #4f626e; }
+#supplementary.state-story .state-controls { padding: 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; justify-content: flex-start; }
+#supplementary.state-story .state-metrics { padding: 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+#supplementary.state-story .state-chart-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 1rem; align-items: stretch; }
+#supplementary.state-story .state-chart-grid > section { min-width: 0; }
+#supplementary.state-story .state-chart-grid h3 { min-height: 2.7em; }
+#supplementary.state-story .state-chart-grid .chart-description { min-height: 4.8em; font-size: .85rem; line-height: 1.6; }
+#supplementary.state-story .state-chart-grid .source-note { font-size: .76rem; }
+#supplementary.state-story .state-chart-grid .story-chart { min-height: 0; padding: 0; margin: .5rem 0; }
+#supplementary.state-story .state-chart-grid .story-chart > svg { min-height: 0; max-height: none; width: 100%; height: auto; }
+#supplementary.state-story .state-chart-legend { display: flex; flex-wrap: wrap; gap: .7rem 1rem; font-size: .8rem; line-height: 1.5; color: var(--muted); }
+#supplementary.state-story .state-chart-legend > span { display: inline-flex; gap: .4rem; align-items: center; }
+#supplementary.state-story .state-chart-legend i { display: inline-block; width: 15px; height: 10px; border-radius: 2px; }
+#supplementary.state-story .swatch-vic { background: var(--chart-secondary); }
+#supplementary.state-story .swatch-nsw { background: var(--chart-primary); }
+#supplementary.state-story .swatch-context { background: var(--state-context); }
+#supplementary.state-story .state-map-label { fill: var(--ink); font-size: 11px; font-weight: 750; paint-order: stroke; stroke: var(--surface); stroke-width: 2px; }
+#supplementary.state-story .australia-jurisdiction[role="button"] { cursor: pointer; }
+#supplementary.state-story .australia-jurisdiction:focus { outline: none; stroke: var(--focus-ring); stroke-width: 3px; }
+#supplementary.state-story .state-count { font-size: 10px; }
+@media (max-width: 900px) {
+    #cyclist-dashboard .age-donut-layout { grid-template-columns: 1fr; gap: 0; }
+    #cyclist-dashboard .age-donut-legend { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #supplementary.state-story .state-chart-grid { grid-template-columns: 1fr; }
+    #supplementary.state-story .state-chart-grid h3, #supplementary.state-story .state-chart-grid .chart-description { min-height: 0; }
+}
+@media (max-width: 600px) {
+    #cyclist-dashboard .age-donut-legend { grid-template-columns: 1fr; }
+    #cyclist-dashboard .donut-legend-item { padding: .85rem; }
+    #supplementary.state-story .state-controls .story-select { width: 100%; }
+    #supplementary.state-story .state-chart-grid .story-chart { overflow: visible; }
+}

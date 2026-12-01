@@ -3,12 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Explore Australian hospitalised road injury counts by year, age, sex, road-user group, jurisdiction and First Nations records, 2011&ndash;2021.">
+    <meta name="description" content="Explore cyclist hospitalisation patterns in Australia and evidence-informed prevention options, 2011&ndash;2021.">
     <meta name="theme-color" content="#102a43">
     <title>Road trauma, made visible | Australia</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-    <script type="module" src="js/app.js"></script>
+    <link rel="stylesheet" href="css/styles.css?v=20261201-age-state3">
+    <script>
+    (function () {
+        function notice(message) {
+            function show() {
+                var box = document.getElementById('data-status');
+                if (!box) return;
+                box.hidden = false;
+                box.textContent = 'Chart loading issue: ' + message;
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show, {once:true}); else show();
+        }
+        window.addEventListener('error', function (event) {
+            if (event.target && event.target.tagName === 'SCRIPT') notice('Could not load ' + event.target.getAttribute('src') + '. Copy the entire Final folder, including its js folder.');
+            else if (event.message) notice(event.message);
+        }, true);
+        window.addEventListener('unhandledrejection', function (event) { notice(event.reason && event.reason.message || String(event.reason)); });
+    })();
+    </script>
+    <script defer src="js/vendor/d3.min.js?v=7.9.0"></script>
+    <script defer src="js/data.inline.js?v=20261201-age-state3"></script>
+    <script defer src="js/app.bundle.js?v=20261201-age-state3"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to dashboard</a>
@@ -19,7 +38,7 @@
                 <span>Road trauma <span class="brand-light">/ made visible</span></span>
             </a>
             <nav class="header-nav" aria-label="Primary navigation">
-                <a href="#filters">Filters</a>
+                <a href="#references">References</a>
                 <a href="#visualisations">The story</a>
                 <a href="#supplementary">Place &amp; community</a>
                 <a href="#data-notes">Data notes</a>
@@ -39,366 +58,114 @@
     </aside>
 
     <main id="main" class="page-shell">
-        <section class="intro story-chapter" aria-labelledby="page-title">
-            <p class="eyebrow">TRANSPORT SAFETY &middot; HOSPITALISED INJURIES</p>
-            <h1 id="page-title" tabindex="0">A national picture of road trauma, and the people behind the counts.</h1>
-            <p class="intro-copy">Hospitalised road injuries rose across 2011&ndash;2021. Pedal cyclist hospitalisations increased by 2,772 cases (+51.4%), accounting for 50.7% of the national net increase. Men and women aged 40&ndash;64 record the highest counts among age bands. The CSV files report hospitalised injury counts, not direct crash causes or population-adjusted rates.</p>
-            <aside class="story-callout" aria-labelledby="story-callout-title">
-                <strong id="story-callout-title">What may shape exposure and outcomes for adults aged 40&ndash;64+</strong>
-                <ul>
-                    <li><strong>Mixed-traffic exposure:</strong> commuting and fitness cycling can put riders alongside motor vehicles.</li>
-                    <li><strong>Recovery and vulnerability:</strong> age-related changes in recovery and bone strength can make injuries more consequential.</li>
-                    <li><strong>Street design:</strong> busy corridors without physically separated cycle lanes leave riders exposed to traffic.</li>
-                </ul>
-                <p>BITRE CSVs record hospitalisation counts, not direct crash mechanisms. These are contextual discussion points, not crash-cause fields in the dataset.</p>
-            </aside>
-        </section>
 
+        <section class="intro story-chapter action-intro" aria-labelledby="page-title">
+            <p class="eyebrow">CYCLING SAFETY &middot; AUSTRALIA &middot; 2011&ndash;2021</p>
+            <h1 id="page-title">More cyclist hospitalisations. Where should prevention begin?</h1>
+            <p class="intro-copy">Cyclists accounted for 50.7% of the recorded national net increase in road-crash hospitalisations between 2011 and 2021. Follow the evidence from priority groups to safer streets and age-sensitive prevention.</p>
+            <p class="audience-note">For local councils, road-safety planners and cycling advocates. Australian records identify patterns; external research informs possible responses.</p>
+            <nav class="story-jumps" aria-label="Follow the cycling safety story"><a href="#priority-story">1. Set priorities</a><a href="#road-user-dashboard">2. Make streets safer</a><a href="#cyclist-dashboard">3. Plan for different ages</a></nav>
+        </section>
         <div id="data-status" class="status-banner" role="status" aria-live="polite" hidden></div>
-
-        <section id="visualisations" class="story-sections" aria-label="Road injury data story">
-            <article class="story-chapter" aria-labelledby="national-chart-title">
-                <header class="chapter-heading">
-                    <p class="eyebrow">STEP 1 &middot; NATIONAL OVERVIEW (2011&ndash;2021)</p>
-                    <h2 id="national-chart-title" tabindex="0">National overview: hospitalised road injuries</h2>
-                    <p class="chapter-deck">Recorded hospitalisations rise overall across the period. The five highest annual totals have larger outlined markers; Victoria&rsquo;s 2012 and New South Wales&rsquo; June 2017 markers identify reporting breaks, not national events.</p>
+        <section id="visualisations" class="story-sections" aria-label="Cycling safety: patterns, problems and responses">
+            <article id="priority-story" class="story-chapter action-story" aria-labelledby="national-chart-title">
+                <header class="chapter-heading"><p class="eyebrow">STEP 1 &middot; SET THE PRIORITY</p>
+                    <h2 id="national-chart-title">Why put cyclists on the prevention agenda?</h2>
+                    <p class="chapter-deck">Compare road-user groups to see how much each contributed to the recorded change.</p>
                 </header>
-                <div id="national-chart" class="chart-wrap" role="group" aria-labelledby="national-chart-title" aria-describedby="national-chart-description"></div>
-                <p id="national-chart-description" class="chart-description">Annual national totals connected by year. Hover over a point, or focus it and use arrow keys to explore values.</p>
-                <div class="national-key"><span class="national-key-swatch" aria-hidden="true"></span><span>Five highest annual totals</span></div>
-                <p id="national-empty" class="empty-state" hidden></p>
+                <div class="story-chart-card">
+                    <div id="filters" class="story-controls">
+                        <label class="story-select"><span>Compare 2011 with</span><select id="year-filter" aria-label="Comparison year for steps 1 and 2"><option value="2021">2021</option></select></label>
+                        <div class="view-switch" role="group" aria-label="Choose a road-user comparison chart"><button type="button" data-priority-view="change" aria-pressed="true">Change bars</button><button type="button" data-priority-view="endpoints" aria-pressed="false">Endpoint dots</button></div>
+                    </div>
+                    <p class="chart-description">One comparison, two views. Bars show the change; endpoint dots show the recorded counts behind it.</p>
+                    <div class="story-metrics" aria-live="polite"><div><span id="priority-change" class="story-stat">+2,772</span><span>Cyclist change</span></div><div><span id="priority-share" class="story-stat">50.7%</span><span>Share of national net change</span></div><div><span id="priority-period" class="story-period">2011 to 2021</span><span>Selected comparison</span></div></div>
+                    <div id="national-chart" class="chart-wrap story-chart" aria-labelledby="national-chart-title" aria-describedby="priority-chart-note"></div>
+                    <p id="priority-chart-note" class="chart-description"></p><p id="priority-net" class="chart-description"></p>
+                    <p class="source-note">Source: team-prepared national CSV, based on <a class="apa-citation" href="#ref-bitre">(Bureau of Infrastructure and Transport Research Economics [BITRE], 2023)</a>.</p>
+                </div>
+                <div class="finding-action-grid">
+                    <section class="finding-card"><p class="card-kicker">THE PATTERN</p><h3>Cyclists account for a substantial part of the change</h3><p id="priority-insight" aria-live="polite"></p><p>Contribution is an accounting share of net change. It does not show that cyclists caused the increase.</p></section>
+                    <section class="problem-card"><p class="card-kicker">THE PROBLEM</p><h3>Prevention needs a clear priority</h3><p>The cyclist increase warrants closer investigation and a dedicated prevention response. These records cannot identify unsafe roads, riding behaviour or individual risk.</p></section>
+                    <section class="solution-card"><p class="card-kicker">A POSSIBLE RESPONSE</p><h3>Separate cyclists from motor traffic</h3><p>Consider a protected cycle-lane pilot with safe junction design, following a local route assessment.</p><p class="evidence-text">In Toronto, cycle-track installation was associated with a <strong>38% lower cyclist&ndash;motor vehicle collision rate per cyclist-month</strong> after adjustment for cycling volumes <a class="apa-citation" href="#ref-ling">(Ling et al., 2020)</a>.</p><a class="evidence-link" href="https://doi.org/10.1016/j.aap.2019.105360" target="_blank" rel="noopener noreferrer">Read the Toronto study &nearr;</a><p class="evidence-limit">External intervention evidence. This is not a predicted reduction in Australian hospitalisations.</p></section>
+                </div>
+                <p class="story-transition">Next: how have cyclist counts changed, and what can safer streets address?</p>
             </article>
 
-            <article id="road-user-dashboard" class="story-chapter" aria-labelledby="road-user-chart-title">
-                <header class="chapter-heading">
-                    <p class="eyebrow">STEP 2 &middot; ROAD-USER DASHBOARD</p>
-                    <h2 id="road-user-chart-title" tabindex="0">Which groups contributed to the change?</h2>
-                    <p class="chapter-deck">Explore changes across road-user groups and compare the focused group with the national trend.</p>
-                </header>
-                <aside class="relative-change-sidebar" aria-label="Explore the change filters and summary statistics">
-                    <section id="filters" class="filter-panel" aria-labelledby="filters-title">
-                        <div class="filter-heading">
-                            <div><p class="eyebrow">FOLLOW THE STORY</p><h2 id="filters-title">Explore the change</h2></div>
-                            <button id="reset-filters" class="text-button" type="button">Reset filters</button>
-                        </div>
-                        <div class="filter-controls">
-                            <label class="filter-control">
-                                <span>Comparison year</span>
-                                <select id="year-filter"><option value="2018" selected>2018</option></select>
-                            </label>
-                            <label class="filter-control">
-                                <span>Road user in focus</span>
-                                <select id="user-filter"><option value="Pedal cyclist">Pedal cyclist</option></select>
-                            </label>
-                        </div>
-                        <p class="filter-note">Compare 2011 with the selected year. Step 3 has an independent year filter.</p>
-                    </section>
-                    <section class="summary-grid" aria-label="Summary statistics" aria-live="polite" aria-atomic="true">
-                        <article class="summary-card">
-                            <p id="kpi-total-label" class="summary-label">NATIONAL INJURIES &middot; SELECTED YEAR</p>
-                            <p id="kpi-national" class="summary-value">&mdash;</p>
-                            <p id="kpi-national-note" class="summary-note">Loading national data</p>
-                        </article>
-                        <article class="summary-card summary-card-secondary">
-                            <p id="kpi-change-label" class="summary-label">CYCLIST CHANGE &middot; SINCE 2011</p>
-                            <p id="kpi-latest-year" class="summary-value">&mdash;</p>
-                            <p id="kpi-change-note" class="summary-note">Change in recorded counts</p>
-                        </article>
-                        <article class="summary-card summary-card-accent">
-                            <p id="kpi-share-label" class="summary-label">SHARE OF NATIONAL NET CHANGE</p>
-                            <p id="kpi-current-view" class="summary-value">&mdash;</p>
-                            <p id="kpi-current-note" class="summary-note">All jurisdictions</p>
-                        </article>
-                    </section>
-                </aside>
-                <div class="relative-change-layout">
-                    <section class="relative-change-main" aria-labelledby="road-user-bars-title">
-                        <header class="road-dashboard-card-heading">
-                            <h3 id="road-user-bars-title">Which road users changed the most?</h3>
-                            <p id="road-user-chart-description" class="chart-description">Compare absolute changes in recorded hospitalisations from 2011 to the selected year. All-years mode shows cumulative totals.</p>
-                        </header>
-                        <div class="road-dashboard-chart-meta">
-                            <p id="road-user-chart-unit" class="chart-data-note"></p>
-                            <p class="road-dashboard-series-note">All road-user groups</p>
-                        </div>
-                        <div id="road-user-chart" class="chart-wrap step-chart-wrap" role="group" aria-labelledby="road-user-bars-title" aria-describedby="road-user-chart-description"></div>
-                        <div class="road-dashboard-card-footer">
-                            <p id="road-user-data-note" class="chart-data-note"></p>
-                            <p id="road-user-empty" class="empty-state" hidden></p>
-                        </div>
-                    </section>
-                    <section class="relative-change-trend" aria-labelledby="road-user-trend-title">
-                        <header class="road-dashboard-card-heading">
-                            <h3 id="road-user-trend-title" tabindex="0">Did the focused group rise faster?</h3>
-                            <p class="chart-description">Compare the focused road user with the national trend. Both series start at 100 in the selected base year.</p>
-                        </header>
-                        <div class="trend-chart-heading road-dashboard-chart-meta">
-                            <p id="road-user-trend-unit" class="chart-data-note"></p>
-                            <div id="road-user-trend-legend" class="trend-legend" role="group" aria-label="Road-user trend series"></div>
-                        </div>
-                        <div id="road-user-trend-chart" class="chart-wrap step-chart-wrap" role="group" aria-labelledby="road-user-trend-title" aria-describedby="road-user-trend-description"></div>
-                        <div class="road-dashboard-card-footer">
-                            <p id="road-user-trend-description" class="chart-description">Indexed counts show relative change, not population-adjusted rates. The selected comparison year is the index base; all-years mode uses 2011. Hover either line to highlight it.</p>
-                            <p id="road-user-trend-empty" class="empty-state" hidden></p>
-                        </div>
-                    </section>
+            <article id="road-user-dashboard" class="story-chapter action-story" aria-labelledby="growth-title">
+                <header class="chapter-heading"><p class="eyebrow">STEP 2 &middot; MAKE EVERYDAY CYCLING SAFER</p><h2 id="growth-title">More cyclist hospitalisations call for safer streets</h2><p class="chapter-deck">Annual cyclist counts show the scale of the recorded burden. The orange bar follows the comparison year selected in Step 1.</p></header>
+                <div class="story-chart-card"><div class="story-chart-topline"><h3>Recorded cyclist hospitalisations by year</h3><span id="growth-period" class="period-chip">2011 to 2021</span></div><div id="cyclist-growth-chart" class="chart-wrap story-chart" aria-labelledby="growth-title"></div><p class="source-note">Source: team-prepared national CSV <a class="apa-citation" href="#ref-bitre">(BITRE, 2023)</a>.</p></div>
+                <div class="finding-action-grid">
+                    <section class="finding-card"><p class="card-kicker">THE PATTERN</p><h3>A larger recorded burden</h3><p id="growth-insight" aria-live="polite"></p></section>
+                    <section class="problem-card"><p class="card-kicker">THE PROBLEM</p><h3>Counts do not reveal the crash mechanism</h3><p>The CSV does not record speed, swerving, road design or fault. More admissions alone cannot establish that cyclists are riding faster or less safely.</p></section>
+                    <section class="solution-card"><p class="card-kicker">A POSSIBLE RESPONSE</p><h3>Use safer speeds where road users mix</h3><p>Review motor-vehicle speeds at cyclist conflict points, combine appropriate limits with traffic calming, and provide predictable crossings.</p><p class="evidence-text">WHO recommends protected cycling infrastructure and setting and enforcing safer speed limits <a class="apa-citation" href="#ref-who">(World Health Organization [WHO], 2025)</a>.</p><a class="evidence-link" href="https://www.who.int/news/item/09-05-2025-safer-walking-and-cycling-crucial-for-road-safety-and-better-health" target="_blank" rel="noopener noreferrer">Read WHO's recommendations &nearr;</a><p class="evidence-limit">A policy recommendation supported by external guidance. The chart does not evaluate speed limits or justify age-based penalties.</p></section>
                 </div>
-                <aside class="chapter-aside" aria-labelledby="road-user-context-title">
-            <h3 id="road-user-context-title">Adults aged 40&ndash;64 in the cyclist story</h3>
-                    <p>Men and women aged 40&ndash;64 have high recorded cyclist hospitalisation counts. Mixed-traffic commuting, fitness cycling, recovery, and street design offer context for discussing exposure and outcomes. They are not crash causes recorded by BITRE, and the counts are not population-adjusted rates.</p>
-                </aside>
+                <p class="story-transition">Next: younger, middle-aged and older riders should all be considered in prevention.</p>
             </article>
 
-            <article id="cyclist-dashboard" class="story-chapter demographic-comparison" aria-labelledby="demographic-title">
-                <header class="chapter-heading">
-                    <p class="eyebrow">STEP 3 &middot; CYCLIST DASHBOARD</p>
-                    <h2 id="demographic-title" tabindex="0">Which cyclists record the most hospitalisations?</h2>
-                    <p id="demographic-description" class="chapter-deck">Explore how recorded cyclist hospitalisations vary by year, age group and sex.</p>
-                </header>
-
-                <div class="demographic-toolbar" role="group" aria-label="Cyclist dashboard filters">
-                    <label id="demographic-year-control" class="filter-control demographic-year-control">
-                        <span>Year</span>
-                        <select id="demographic-year-filter"><option value="">All Years Total (2011&ndash;2021)</option></select>
-                    </label>
-                    <label class="filter-control">
-                        <span>Age group</span>
-                        <select id="demographic-age-filter">
-                            <option value="">All ages</option>
-                            <option value="0-7">0&ndash;7</option>
-                            <option value="8-16">8&ndash;16</option>
-                            <option value="17-25">17&ndash;25</option>
-                            <option value="26-39">26&ndash;39</option>
-                            <option value="40-64" selected>40&ndash;64</option>
-                            <option value="65-74">65&ndash;74</option>
-                            <option value="75+">75+</option>
-                        </select>
-                    </label>
-                    <button id="demographic-reset" class="text-button" type="button">Reset dashboard</button>
+            <article id="cyclist-dashboard" class="story-chapter action-story" aria-labelledby="demographic-title">
+                <header class="chapter-heading"><p class="eyebrow">STEP 3 &middot; PLAN FOR DIFFERENT AGES</p><h2 id="demographic-title">Different ages, different safety needs</h2><p class="chapter-deck">Explore the share of cyclist hospitalisations in each age group for one selected year. All recorded sex categories are combined.</p></header>
+                <div class="story-chart-card"><div class="story-controls"><label class="story-select"><span>Year</span><select id="demographic-year-filter" aria-label="Age distribution year"><option value="2021">2021</option></select></label><div class="view-switch" role="group" aria-label="Choose age grouping"><button type="button" data-age-view="stages" aria-pressed="true">Life stages</button><button type="button" data-age-view="published" aria-pressed="false">Published age groups</button></div></div>
+                    <p class="age-donut-caption">Age distribution in <strong id="age-donut-year">2021</strong>. Hover or focus a segment or legend item to inspect its count and share.</p>
+                    <div class="age-donut-layout"><div id="age-comparison-chart" class="chart-wrap story-chart" aria-labelledby="demographic-title" aria-describedby="age-chart-note"></div><div id="age-donut-legend" class="age-donut-legend" role="group" aria-label="Age groups, counts and shares"></div></div>
+                    <p id="age-chart-note" class="chart-description">Life stages combine published bands: 0&ndash;25, 26&ndash;64 and 65+. Slices show shares of hospitalisations in the classified age groups for one year. Groups cover different numbers of ages; larger shares do not establish greater risk. If a group is unknown or suppressed, a complete donut is not calculated.</p><p class="source-note">Source: team-prepared age CSV <a class="apa-citation" href="#ref-bitre">(BITRE, 2023)</a>. Grouping into life stages is an editorial choice.</p>
                 </div>
-
-                <div class="demographic-kpis" role="group" aria-label="Cyclist dashboard summary" aria-live="polite" aria-atomic="true">
-                    <div class="demographic-kpi">
-                        <p class="summary-label">Total cyclist hospitalisations</p>
-                        <p id="demographic-total" class="summary-value">Loading</p>
-                        <p id="demographic-total-note" class="summary-note"></p>
-                    </div>
-                    <div class="demographic-kpi demographic-kpi-focus">
-                        <p id="demographic-selected-label" class="summary-label">40&ndash;64 hospitalisations</p>
-                        <p id="demographic-selected" class="summary-value">Loading</p>
-                        <p id="demographic-selected-note" class="summary-note"></p>
-                    </div>
-                    <div class="demographic-kpi">
-                        <p class="summary-label">Male-to-female ratio</p>
-                        <p id="demographic-ratio" class="summary-value">Loading</p>
-                        <p id="demographic-ratio-note" class="summary-note"></p>
-                    </div>
+                <div class="finding-action-grid">
+                    <section class="finding-card"><p class="card-kicker">THE PATTERN</p><h3>See how recorded cases are distributed</h3><p id="age-insight" aria-live="polite"></p></section>
+                    <section class="problem-card"><p class="card-kicker">THE PROBLEM</p><h3>One response may miss different needs</h3><p id="age-problem" aria-live="polite"></p><p>Age counts cannot establish speeding among young riders or cognitive impairment among older riders.</p></section>
+                    <section class="solution-card"><p class="card-kicker">A POSSIBLE RESPONSE</p><h3>Combine skills support with forgiving infrastructure</h3><p>Offer practical riding-skills support for younger or inexperienced riders. For older riders, consider balance support and routes with smooth surfaces and fewer obstacles. Protected lanes can reduce interactions with motor traffic for all ages.</p></section>
                 </div>
-
-                <p id="demographic-scope" class="demographic-scope"></p>
-                <div class="demographic-chart-grid">
-                    <section class="age-trajectory-panel" aria-labelledby="age-trajectory-title">
-                        <h3 id="age-trajectory-title">How do counts differ across age groups?</h3>
-                        <p id="age-trajectory-description" class="chart-description">Compare Male and Female counts across all seven age groups. Select a point to update the sex split and ratio.</p>
-                        <div id="age-sex-trajectory-chart" class="chart-wrap" role="group" aria-labelledby="age-trajectory-title" aria-describedby="age-trajectory-description"></div>
-                        <p id="demographic-insight" class="demographic-insight"></p>
-                    </section>
-                    <div class="demographic-sex-detail">
-                        <section aria-labelledby="demographic-donut-title">
-                            <h3 id="demographic-donut-title">What is the sex split?</h3>
-                            <p id="demographic-donut-note" class="chart-description"></p>
-                            <div id="cyclist-sex-chart" class="chart-wrap unified-sex-donut" role="group" tabindex="-1" aria-labelledby="demographic-donut-title" aria-describedby="demographic-donut-note"></div>
-                        </section>
-                        <section class="pictogram-panel" aria-labelledby="ratio-title">
-                            <h3 id="ratio-title">How do male and female counts compare?</h3>
-                            <p id="ratio-caption" class="ratio-label"></p>
-                            <div id="ratio-legend" class="ratio-legend" role="group" aria-label="Pictorial fraction legend"></div>
-                            <div id="sex-ratio-chart" class="chart-wrap" role="group" aria-label="Male and Female pictorial fraction"></div>
-                            <p class="chart-description">30 icons approximate the proportions; the values above show the recorded counts.</p>
-                        </section>
-                    </div>
+                <div class="age-evidence-grid">
+                    <section class="age-evidence-card"><p class="card-kicker">YOUNGER / INEXPERIENCED RIDERS</p><h3>Practice control and predictable riding</h3><p>NHTSA recommends on-bike practice and classes <a class="apa-citation" href="#ref-nhtsa">(National Highway Traffic Safety Administration [NHTSA], n.d.)</a>. This supports offering skills training; it does not show that young Australians cause crashes by speeding.</p><a class="evidence-link" href="https://www.nhtsa.gov/road-safety/bicycle-safety" target="_blank" rel="noopener noreferrer">Read the riding-skills guidance &nearr;</a></section>
+                    <section class="age-evidence-card"><p class="card-kicker">OLDER RIDERS</p><h3>Address balance and low-speed falls too</h3><p>A Swedish study of 616 injured cyclists found older riders were more often injured while losing balance at low or no speed, or getting on and off a bicycle <a class="apa-citation" href="#ref-alguren">(Algurén &amp; Rizzi, 2022)</a>.</p><a class="evidence-link" href="https://doi.org/10.1016/j.jth.2021.101320" target="_blank" rel="noopener noreferrer">Read the age-related crash study &nearr;</a><p class="evidence-limit">This is overseas evidence about crash circumstances, not a test of the proposed Australian measures.</p></section>
                 </div>
-                <p class="demographic-data-note">Counts are hospitalised cases, not population-adjusted rates or unique people. Cards and sex comparisons use Male + Female records; other or unspecified sex is excluded. All-age totals include missing age. The area chart shows the seven published age groups on a shared zero baseline. Missing or suppressed counts remain unknown.</p>
+                <aside class="pilot-callout"><h3>What should a local pilot measure?</h3><p>Assess routes first, then monitor injuries, cycling volumes and reported difficulties before and after the intervention. Where feasible, include comparable untreated routes. These are proposed evaluation steps; no Australian pilot results are claimed here.</p></aside>
             </article>
         </section>
-
-        <section id="supplementary" class="story-chapter supplementary-panel" aria-labelledby="supplementary-title">
-            <header class="chapter-heading">
-                <p class="eyebrow">STEP 4 &middot; PLACE &amp; COMMUNITY</p>
-                <h2 id="supplementary-title">Road-user totals by jurisdiction</h2>
-                <p class="chapter-deck">Compare recorded hospitalisations across road-user groups. Suppressed values remain unknown and are excluded from tile totals.</p>
-            </header>
-            <p id="supplementary-data-status" class="chart-data-note"></p>
-            <section class="comparison-item" aria-labelledby="jurisdiction-map-title">
-                <h3 id="jurisdiction-map-title">Australia jurisdiction map</h3>
-                <p class="comparison-note jurisdiction-map-description">Australia’s geographic outline is shown. Select it to view road-user composition from the available jurisdiction records.</p>
-                <div id="jurisdiction-map-chart" class="chart-wrap" role="group" aria-labelledby="jurisdiction-map-title"></div>
-                <p class="comparison-note jurisdiction-map-legend">State and territory boundaries · top five known totals highlighted.</p>
-            </section>
-            <div class="jurisdiction-visual-pair" id="jurisdiction-visual-pair">
-            <section class="comparison-item" aria-labelledby="road-user-composition-title">
-                <h3 id="road-user-composition-title">Road-user composition treemap</h3>
-                <p class="comparison-note">Recorded totals across all years for the selected jurisdiction. Select a tile to update the annual bar chart.</p>
-                <div id="road-user-composition-chart" class="chart-wrap" role="group" aria-labelledby="road-user-composition-title"></div>
-                <p id="road-user-composition-empty" class="empty-state" hidden></p>
-                <p id="road-user-composition-note" class="chart-data-note"></p>
-            </section>
-            <section class="comparison-item" aria-labelledby="jurisdiction-user-bars-title">
-                <h3 id="jurisdiction-user-bars-title">Annual totals by road-user group</h3>
-                <p id="jurisdiction-user-bars-note" class="comparison-note">The latest year appears first. Hover a bar to show its value and top-five marker.</p>
-                <div id="jurisdiction-user-bars-chart" class="chart-wrap" role="group" aria-labelledby="jurisdiction-user-bars-title"></div>
-                <p id="jurisdiction-user-bars-empty" class="empty-state" hidden></p>
-            </section>
+        <section id="supplementary" class="story-chapter action-story state-story" aria-labelledby="supplementary-title">
+            <header class="chapter-heading"><p class="eyebrow">STEP 4 &middot; FROM NATIONAL PATTERNS TO LOCAL INVESTIGATION</p><h2 id="supplementary-title">Victoria and NSW: where should local investigation begin?</h2><p class="chapter-deck">These two states recorded the most cyclist hospitalisations in 2021, the final year in this dataset. Use them as case studies for planning the next investigation.</p></header>
+            <div class="story-controls state-controls"><label class="story-select"><span>Map and summary year</span><select id="state-year-filter" aria-label="Jurisdiction comparison year"><option value="2021">2021</option></select></label><label class="story-select"><span>State in focus</span><select id="state-focus-filter" aria-label="State in focus"><option value="">Compare both</option><option value="Vic">Victoria</option><option value="NSW">New South Wales</option></select></label></div>
+            <div class="story-metrics state-metrics" aria-live="polite"><div><span id="vic-count" class="story-stat">2,695</span><span>Victoria &middot; <span data-state-year>2021</span></span></div><div><span id="nsw-count" class="story-stat">2,042</span><span>New South Wales &middot; <span data-state-year>2021</span></span></div><div><span id="state-combined-count" class="story-stat">4,737</span><span>Combined recorded cases &middot; <span data-state-year>2021</span></span></div></div>
+            <p id="supplementary-data-status" class="chart-description"></p>
+            <div class="state-chart-grid">
+                <section class="story-chart-card" aria-labelledby="jurisdiction-map-title"><h3 id="jurisdiction-map-title">Two states for closer investigation</h3><p class="chart-description">Select Victoria or NSW to focus the comparison. Other jurisdictions provide geographic context.</p><div id="jurisdiction-map-chart" class="chart-wrap story-chart" role="group" aria-labelledby="jurisdiction-map-title"></div><div class="state-chart-legend"><span><i class="swatch-vic"></i>Victoria</span><span><i class="swatch-nsw"></i>NSW</span><span><i class="swatch-context"></i>Other jurisdictions</span></div><p class="source-note">Boundaries: <a class="apa-citation" href="#ref-abs">Australian Bureau of Statistics (2021)</a>. Counts: <a class="apa-citation" href="#ref-bitre">BITRE (2023)</a>.</p></section>
+                <section class="story-chart-card" aria-labelledby="jurisdiction-user-bars-title"><h3 id="jurisdiction-user-bars-title">How did their cyclist counts change?</h3><p id="jurisdiction-user-bars-note" class="chart-description">Compare the two state series on a shared zero baseline.</p><div id="jurisdiction-user-bars-chart" class="chart-wrap story-chart" role="group" aria-labelledby="jurisdiction-user-bars-title"></div><div class="state-chart-legend"><span><i class="swatch-vic"></i>Victoria</span><span><i class="swatch-nsw"></i>NSW</span></div><p class="source-note">Source: team-prepared state CSV (<a class="apa-citation" href="#ref-bitre">BITRE, 2023</a>). Victoria has a reporting break from 2012; NSW from June 2017. Changes across these breaks need caution.</p></section>
             </div>
+            <aside class="pilot-callout state-investigation" aria-live="polite"><h3 id="state-investigation-title">What should be investigated next?</h3><p id="state-investigation-copy"></p></aside>
+            <div class="finding-action-grid">
+                <section class="finding-card"><p class="card-kicker">THE PATTERN</p><h3>A substantial recorded burden in two states</h3><p id="state-pattern" aria-live="polite"></p><p>The case-study selection is based on counts, not population-adjusted or exposure-adjusted risk.</p></section>
+                <section class="problem-card"><p class="card-kicker">THE PROBLEM</p><h3>Residence does not identify a crash site</h3><p>Records identify the patient's usual state of residence. They do not locate the crash or show which road treatment is needed. Large counts alone cannot select an unsafe corridor.</p></section>
+                <section class="solution-card"><p class="card-kicker">A PROPOSED RESPONSE</p><h3>Assess locally, then select a pilot</h3><p>Combine crash-location records, cycling volumes and infrastructure audits. Use the findings to select a corridor and suitable safety treatments.</p><p class="evidence-text">Australia's road-safety guidance supports targeted infrastructure investment and proactive Safe System design (<a class="apa-citation" href="#ref-government">Australian Government, n.d.</a>).</p><a class="evidence-link" href="https://www.roadsafety.gov.au/nrss/fact-sheets/infrastructure-planning-investment" target="_blank" rel="noopener noreferrer">Read the investment guidance &nearr;</a></section>
+            </div>
+            <div class="age-evidence-grid state-evidence-grid">
+                <section class="age-evidence-card"><p class="card-kicker">VICTORIA &middot; INVESTIGATION PROMPT</p><h3>Audit junction and parking conflicts</h3><p>TAC identifies intersections, driveway exits and opening car doors as common cyclist crash situations (<a class="apa-citation" href="#ref-tac">Transport Accident Commission, n.d.</a>). Check whether these conflicts feature in local crash and route records before choosing treatments.</p><a class="evidence-link" href="https://www.tac.vic.gov.au/road-safety/road-users/cycling-safety" target="_blank" rel="noopener noreferrer">Read TAC's cycling safety evidence &nearr;</a><p class="evidence-limit">Context from an external safety source; these mechanisms are not identified in the hospitalisation CSV.</p></section>
+                <section class="age-evidence-card"><p class="card-kicker">NSW &middot; LOCAL PRACTICE EXAMPLE</p><h3>Investigate gaps in connected routes</h3><p>City of Sydney's bike-network program combines separated cycleways, shared paths and quieter streets (<a class="apa-citation" href="#ref-sydney">City of Sydney, n.d.</a>). Use route audits to identify where a connected, protected network could be appropriate.</p><a class="evidence-link" href="https://www.cityofsydney.nsw.gov.au/improving-streets-public-spaces/bike-network" target="_blank" rel="noopener noreferrer">Explore the Sydney network approach &nearr;</a><p class="evidence-limit">A local planning example, not a measured statewide reduction or an explanation of the 2011-2021 counts.</p></section>
+            </div>
+            <aside class="pilot-callout"><h3>Evaluate before expanding</h3><p>Monitor injuries alongside cycling volumes before and after the pilot, with comparable untreated routes where feasible. Use the results to decide whether to refine or expand it. This is a proposed evaluation plan; no pilot outcomes are claimed.</p></aside>
         </section>
 
-        <section id="cycling-policies" class="notes-panel policy-panel story-chapter" aria-labelledby="cp-title">
-          <svg class="policy-icon-definitions" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
-            <defs>
-              <symbol id="policy-icon-car" viewBox="0 0 24 24">
-                <path d="m5 7 2-4h10l2 4 2 3v8H3v-8l2-3Zm0 0h14M3 12h18M6 18v3m12-3v3"/>
-                <circle cx="7.5" cy="15" r=".5"/><circle cx="16.5" cy="15" r=".5"/>
-              </symbol>
-              <symbol id="policy-icon-bike" viewBox="0 0 24 24">
-                <circle cx="5.5" cy="17.5" r="4"/><circle cx="18.5" cy="17.5" r="4"/>
-                <path d="m5.5 17.5 5-9 4 9h-9Zm5-9h5l3 9M8 8.5h4M14 3h3l1 3"/>
-              </symbol>
-              <symbol id="policy-icon-move-down" viewBox="0 0 24 24">
-                <path d="M12 3v18m-6-6 6 6 6-6"/>
-              </symbol>
-            </defs>
-          </svg>
-          <header class="cp-heading">
-              <span class="cp-kicker">FROM EVIDENCE TO ACTION</span>
-              <h2 id="cp-title">What could safer cycling look like?</h2>
-              <p>Lessons from New York, Toronto and London. These external studies provide context for safer cycling, beyond the Australian hospitalisation records.</p>
-            </header>
-
-            <div class="cp-cases">
-              <article class="cp-case">
-                <header>
-                  <span class="cp-place">NEW YORK · USA</span>
-                  <h3>Protect the cycling lane</h3>
-                </header>
-                <figure class="cp-design" aria-label="Illustrative street redesign: cyclists sharing motor traffic, then riding in a physically separated lane">
-                  <span class="cp-stage">Shared space</span>
-                  <div class="cp-road cp-shared" aria-hidden="true">
-                    <svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-bike"></use></svg><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg>
-                  </div>
-                  <div class="cp-connection" aria-hidden="true"><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-move-down"></use></svg></div>
-                  <span class="cp-stage">Physical separation</span>
-                  <div class="cp-road cp-protected" aria-hidden="true">
-                    <div class="cp-motor"><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg></div>
-                    <div class="cp-barrier"></div>
-                    <div class="cp-cycle"><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-bike"></use></svg><span>Cycle lane</span></div>
-                  </div>
-                  <figcaption>Illustrative street layout</figcaption>
-                </figure>
-                <div class="cp-result">
-                  <span class="cp-number">34% <span>lower</span></span>
-                  <span class="cp-result-label">Estimated cyclist injury risk</span>
-                  <span class="cp-result-note">Adjusted for estimated cycling volume</span>
-                </div>
-                <details class="cp-evidence">
-                  <summary>How was this measured?</summary>
-                  <div>
-                    <p>NYC DOT's 2021 evaluation included protected-lane projects installed during 2009–2018. The analysis compared injuries per mile relative to estimated cyclist volumes before and after installation.</p>
-                    <p>This is an exposure-adjusted risk measure, not a 34% decrease in hospital admissions.</p>
-                    <a href="https://www.nyc.gov/html/dot/downloads/pdf/safe-streets-for-cycling.pdf" target="_blank" rel="noopener noreferrer">NYC DOT · 2021 report</a>
-                  </div>
-                </details>
-              </article>
-
-              <article class="cp-case">
-                <header>
-                  <span class="cp-place">TORONTO · CANADA</span>
-                  <h3>Build separated cycle tracks</h3>
-                </header>
-                <figure class="cp-design" aria-label="Illustrative street redesign: cyclists alongside cars, then separated from cars by a physical barrier">
-                  <span class="cp-stage">Shared space</span>
-                  <div class="cp-road cp-shared" aria-hidden="true">
-                    <svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-bike"></use></svg><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg>
-                  </div>
-                  <div class="cp-connection" aria-hidden="true"><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-move-down"></use></svg></div>
-                  <span class="cp-stage">Separated cycle track</span>
-                  <div class="cp-road cp-protected" aria-hidden="true">
-                    <div class="cp-motor"><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg></div>
-                    <div class="cp-barrier"></div>
-                    <div class="cp-cycle"><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-bike"></use></svg><span>Cycle track</span></div>
-                  </div>
-                  <figcaption>Illustrative street layout</figcaption>
-                </figure>
-                <div class="cp-result">
-                  <span class="cp-number">38% <span>lower</span></span>
-                  <span class="cp-result-label">Cyclist–motor vehicle collision rate</span>
-                  <span class="cp-result-note">Per cyclist-month, adjusted for cycling volume</span>
-                </div>
-                <details class="cp-evidence">
-                  <summary>How was this measured?</summary>
-                  <div>
-                    <p>Ling et al. (2020) compared police-reported collisions in the two years before and two years after cycle-track installation.</p>
-                    <p>The unadjusted collision rate increased. After accounting for increased cycling volume, the rate per cyclist-month was 38% lower (95% confidence interval: 11%–56% lower).</p>
-                    <a href="https://pubmed.ncbi.nlm.nih.gov/31785479/" target="_blank" rel="noopener noreferrer">Ling et al. · 2020 study</a>
-                  </div>
-                </details>
-              </article>
-
-              <article class="cp-case">
-                <header>
-                  <span class="cp-place">LONDON · UK</span>
-                  <h3>Create lower-speed streets</h3>
-                </header>
-                <figure class="cp-design" aria-label="Illustrative speed-management treatment: motor vehicles and cyclists share a road with a 20 miles per hour limit, approximately 32 kilometres per hour">
-                  <span class="cp-stage">Speed management</span>
-                  <div class="cp-speed-area">
-                    <div class="cp-speed-sign" aria-hidden="true">20<span>mph</span></div>
-                    <span class="cp-speed-caption">Approximately<br>32 km/h</span>
-                  </div>
-                  <div class="cp-road cp-shared cp-slow" aria-hidden="true">
-                    <svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-bike"></use></svg><svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#policy-icon-car"></use></svg>
-                  </div>
-                  <figcaption>Illustrative speed-limit treatment</figcaption>
-                </figure>
-                <div class="cp-result">
-                  <span class="cp-number">34% <span>fewer</span></span>
-                  <span class="cp-result-label">People killed or seriously injured</span>
-                  <span class="cp-result-note">All road users, not cyclists alone</span>
-                  <span class="cp-control">Comparison roads: 15% fewer</span>
-                </div>
-                <details class="cp-evidence">
-                  <summary>How was this measured?</summary>
-                  <div>
-                    <p>TfL's published analysis examined more than 150 schemes implemented during 1989–2013. Reported deaths and serious injuries fell by 34% on the scheme roads, against a 15% fall in the comparison group.</p>
-                    <p>The 34% figure is the observed reduction on scheme roads, not an isolated causal effect and not a cyclist-specific estimate.</p>
-                    <a href="https://haveyoursay.tfl.gov.uk/lowering-speed-limits/faqs" target="_blank" rel="noopener noreferrer">Transport for London · evidence</a>
-                  </div>
-                </details>
-              </article>
+        <section id="references" class="story-chapter story-references" aria-labelledby="references-title">
+            <header class="chapter-heading"><p class="eyebrow">SOURCES &amp; SUPPORTING EVIDENCE</p><h2 id="references-title">References</h2><p class="chapter-deck">APA 7 author&ndash;date citations link to the entries below. DOI and source links open the original evidence.</p></header>
+            <div class="reference-list">
+                <p id="ref-alguren">Algurén, B., &amp; Rizzi, M. (2022). In-depth understanding of single bicycle crashes in Sweden: Crash characteristics, injury types and health outcomes differentiated by gender and age-groups. <em>Journal of Transport &amp; Health, 24</em>, Article 101320. <a href="https://doi.org/10.1016/j.jth.2021.101320" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jth.2021.101320</a></p>
+                <p id="ref-abs">Australian Bureau of Statistics. (2021, July 20). <em>Data services and APIs</em>. <a href="https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/data-services-and-apis" target="_blank" rel="noopener noreferrer">https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/data-services-and-apis</a></p>
+                <p id="ref-government">Australian Government. (n.d.). <em>Fact sheet: Infrastructure planning and investment</em>. National Road Safety Strategy. <a href="https://www.roadsafety.gov.au/nrss/fact-sheets/infrastructure-planning-investment" target="_blank" rel="noopener noreferrer">https://www.roadsafety.gov.au/nrss/fact-sheets/infrastructure-planning-investment</a></p>
+                <p id="ref-bitre">Bureau of Infrastructure and Transport Research Economics. (2023, September 22). <em>Hospitalised injury</em> [Data set]. <a href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury" target="_blank" rel="noopener noreferrer">https://www.bitre.gov.au/resource/road-safety/hospitalised-injury</a></p>
+                <p id="ref-sydney">City of Sydney. (n.d.). <em>Building a safe bike network</em>. <a href="https://www.cityofsydney.nsw.gov.au/improving-streets-public-spaces/bike-network" target="_blank" rel="noopener noreferrer">https://www.cityofsydney.nsw.gov.au/improving-streets-public-spaces/bike-network</a></p>
+                <p id="ref-ling">Ling, R., Rothman, L., Cloutier, M.-S., Macarthur, C., &amp; Howard, A. (2020). Cyclist-motor vehicle collisions before and after implementation of cycle tracks in Toronto, Canada. <em>Accident Analysis &amp; Prevention, 135</em>, Article 105360. <a href="https://doi.org/10.1016/j.aap.2019.105360" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.aap.2019.105360</a></p>
+                <p id="ref-nhtsa">National Highway Traffic Safety Administration. (n.d.). <em>Bicycle safety</em>. U.S. Department of Transportation. <a href="https://www.nhtsa.gov/road-safety/bicycle-safety" target="_blank" rel="noopener noreferrer">https://www.nhtsa.gov/road-safety/bicycle-safety</a></p>
+                <p id="ref-tac">Transport Accident Commission. (n.d.). <em>Cycling safety</em>. <a href="https://www.tac.vic.gov.au/road-safety/road-users/cycling-safety" target="_blank" rel="noopener noreferrer">https://www.tac.vic.gov.au/road-safety/road-users/cycling-safety</a></p>
+                <p id="ref-who">World Health Organization. (2025, May 9). <em>Safer walking and cycling crucial for road safety and better health</em>. <a href="https://www.who.int/news/item/09-05-2025-safer-walking-and-cycling-crucial-for-road-safety-and-better-health" target="_blank" rel="noopener noreferrer">https://www.who.int/news/item/09-05-2025-safer-walking-and-cycling-crucial-for-road-safety-and-better-health</a></p>
             </div>
-
-            <footer class="cp-footnote">Different measures and study designs. These percentages are not directly comparable or predictions of Australian hospitalisations. The Australian dataset does not evaluate these interventions.</footer>
         </section>
-
-        <details id="data-notes" class="notes-panel editorial-notes">
-            <summary>About the data, suppression and interpretation</summary>
-            <div class="notes-content">
-                <p><strong>Source and scope:</strong> BITRE Hospitalised Injury, September 2023, based on AIHW data, 2011&ndash;2021. The KNIME outputs retain road-traffic cases and use hospitalisation counts excluding deaths under the source definition. Records describe cases, not necessarily unique people.</p>
-                <p><strong>How the comparisons work:</strong> Changes compare 2011 with the selected year. Percentage change is (comparison &minus; baseline) / baseline &times; 100. The contribution card divides the focused group&rsquo;s count change by the national net count change; it is not a share of all cases. The indexed chart divides each annual count by its own 2011 count &times; 100.</p>
-                <p><strong>Counts and exposure:</strong> These are recorded counts, not rates per population, trip or kilometre. Changes may reflect population, travel exposure, reporting and other factors. They do not establish a change in crash risk or its cause.</p>
-                <p><strong>Reporting breaks:</strong> Victoria&rsquo;s series is not directly comparable with previous years from 2012; New South Wales&rsquo; from June 2017. Consider these jurisdiction-specific breaks when interpreting long-term changes.</p>
-                <p><strong>Suppressed and absent records:</strong> Suppressed totals remain unknown, never zero. First Nations lines contain gaps at suppressed years; no changing mixture of published categories is plotted as a total. An absent combination is not automatically assigned zero.</p>
-                <p><strong>Grouping and geography:</strong> Car driver, passenger and unknown-position records are combined as Car occupant; heavy-transport positions are combined similarly. State data describe jurisdiction of usual residence. Australia totals also include residence unrecorded or migratory/offshore, so jurisdiction totals need not equal National.</p>
-                <p><strong>Age and sex:</strong> The source variable is sex. Labels are retained as supplied. &ldquo;Intersex or indeterminate or missing&rdquo; is not a separate estimate of intersex people; a missing count remains unknown.</p>
-                <p><strong>First Nations:</strong> The supplied CSV includes First Nations people only. It cannot support a First Nations versus Non-Indigenous rate comparison. Interpretation should respect Indigenous data governance and source limitations.</p>
-                <p class="source-note">Source: <a href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury" target="_blank" rel="noopener noreferrer">BITRE hospitalised injury files and data dictionary</a>. Prepared data processing is described in the accompanying README.</p>
-            </div>
-        </details>
-
-        <footer class="page-footer">
-            <span>ROAD TRAUMA, MADE VISIBLE</span>
-            <span>Data coverage: 2011&ndash;2021 &middot; Consult source metadata before drawing conclusions.</span>
-        </footer>
-    </main>
-    <div id="chart-tooltip" class="tooltip" role="tooltip" hidden></div>
-</body>
-</html>
+        <details id="data-notes" class="notes-panel editorial-notes"><summary>About the data and interpretation</summary><div class="notes-content">
+            <p><strong>Source:</strong> BITRE's September 2023 release, based on AIHW hospital records for 2011&ndash;2021. The team-prepared CSVs retain the source definition of road-traffic hospitalisations excluding in-hospital deaths. Counts describe admissions, not necessarily unique people.</p>
+            <p><strong>Comparisons:</strong> Change = selected-year count minus 2011 count. Percentage change = change divided by 2011 count &times; 100. Cyclist contribution = cyclist change divided by national net change &times; 100, shown only when national net change is positive. This is not the cyclist share of all admissions.</p>
+            <p><strong>Reporting breaks:</strong> Victoria's series changes from 2012 and New South Wales' from June 2017. Long-term counts are not fully comparable across these breaks.</p>
+            <p><strong>Exposure and causes:</strong> No population, cyclist, trip or distance denominators are supplied. These counts do not establish changes in individual risk or explain crash causes. Overseas research and guidance inform proposed responses; they do not evaluate interventions in these Australian records.</p>
+            <p><strong>Unknown values:</strong> Missing and suppressed counts are never imputed as zero. Main-story comparisons require complete observed records. Donut shares use classified age-group counts for the selected year; no complete donut is drawn if a group is unknown. All recorded sex categories are combined in the age chart. Life stages aggregate the seven published age bands; different group widths limit comparisons.</p>
+            <p><strong>Jurisdiction:</strong> State records refer to usual residence, not crash location. The two-state comparison uses complete cyclist observations; unknown values are omitted and remain unknown. Victoria and NSW were chosen using 2021 counts. ABS 2021 boundaries provide geographic context, not crash locations.</p>
+        </div></details>
+        <footer class="page-footer"><span>ROAD TRAUMA, MADE VISIBLE</span><span>Australian data: 2011&ndash;2021 &middot; External evidence is identified separately.</span></footer>
+    </main><div id="chart-tooltip" class="tooltip" role="tooltip" hidden></div>
+</body></html>
