@@ -216,14 +216,11 @@ select {
     transition: color var(--transition-theme), background-color var(--transition-theme), box-shadow var(--transition-theme);
 }
 
-.header-inner,
-.page-shell {
-    width: min(1180px, calc(100% - 48px));
-    margin: 0 auto;
-}
-
 .header-inner {
+    width: min(1280px, calc(100% - clamp(2rem, 6vw, 5rem)));
+    margin-inline: auto;
     display: flex;
+    min-width: 0;
     min-height: 68px;
     align-items: center;
     justify-content: space-between;
@@ -268,9 +265,18 @@ select {
 .header-nav {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
+    gap: clamp(.45rem, 1vw, 1rem);
     margin-left: auto;
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 560px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    overflow: visible;
+    row-gap: .35rem;
 }
+
+.header-nav > * { flex: 0 0 auto; }
 
 .header-nav a {
     color: var(--header-muted);
@@ -311,13 +317,8 @@ select {
     line-height: 1;
 }
 
-.page-shell {
-    padding: var(--padding-page);
-}
 
-#filters,
-#visualisations,
-#data-notes {
+#visualisations, #data-notes{
     scroll-margin-top: 100px;
 }
 
@@ -603,8 +604,8 @@ h2:focus-visible {
     color: var(--muted);
     font-size: var(--font-size-chart);
 }
-
 .chart-wrap {
+    position: relative;
     width: 100%;
     min-height: 185px;
 }
@@ -730,27 +731,6 @@ h2:focus-visible {
     filter: drop-shadow(0 0 2px var(--chart-primary));
 }
 
-.demographic-year-control { min-width: 220px; }
-.demographic-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--space-4); }
-.demographic-panel { min-width: 0; padding: var(--space-4) 0; }
-.demographic-divider { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--line); }
-.change-sequence-heading { margin-bottom: var(--space-3); }
-.change-sequence-heading h2 { margin: 0; }
-.change-sequence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.change-sequence-grid .comparison-item { min-width: 0; }
-.chart-wrap { position: relative; }
-.story-callout { margin-top: 18px; padding: 16px 20px; border-left: 4px solid var(--series-orange); border-radius: 6px; color: var(--ink); background: var(--card-accent-background); }
-.story-callout ul { margin: 8px 0; padding-left: 22px; }
-.story-callout p:last-child { margin-bottom: 0; }
-.demographic-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 14px; }
-.demographic-option h3 { margin: 0; color: var(--navy); font-size: var(--font-size-subheading); }
-.demographic-option h4, .interactive-demographic-grid h4, .demographic-panel h4 { margin: 10px 0 4px; color: var(--navy); font-size: var(--font-size-small); }
-.demographic-stack { display: block; }
-.demographic-panel { padding: 10px 0; }
-.interactive-demographic-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-.interactive-demographic-grid > section { min-width: 0; padding: 10px; border: 1px solid var(--card-nested-border); border-radius: 6px; background: var(--card-nested-background); }
-.interactive-demographic-grid .chart-wrap { min-height: 180px; }
-.ratio-label { margin: 5px 0; text-align: center; color: var(--navy) !important; font-weight: 750; }
 .chart-wrap > .chart-exit { z-index: 2; pointer-events: none; }
 .sex-count { fill: var(--navy); font-size: 1.15rem !important; font-weight: 800; }
 .sex-percent { fill: var(--muted) !important; font-size: var(--font-size-svg-small) !important; }
@@ -1012,7 +992,7 @@ h2:focus-visible {
         grid-template-columns: 1fr;
     }
 
-    .demographic-options, .interactive-demographic-grid, .policy-grid { grid-template-columns: 1fr; }
+    .interactive-demographic-grid, .policy-grid{ grid-template-columns: 1fr; }
 
     .change-sequence-grid { grid-template-columns: 1fr; }
 
@@ -1109,70 +1089,6 @@ h2:focus-visible {
 .current-key {
     opacity: 1;
 }
-/* Editorial story layout */
-.header-inner,
-.page-shell {
-    width: min(1080px, calc(100% - 48px));
-}
-
-.page-shell {
-    padding: 4rem 0 4.5rem;
-}
-
-.header-inner {
-    min-height: 62px;
-}
-
-.header-nav {
-    gap: 1rem;
-}
-
-#filters {
-    position: relative;
-    z-index: auto;
-    top: auto;
-    margin: 1.5rem 0 1.25rem;
-    padding: 0.7rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--surface);
-    box-shadow: 0 6px 18px rgb(16 42 67 / 8%);
-}
-
-#filters .filter-heading {
-    align-items: center;
-    margin: 0;
-}
-
-#filters .filter-heading .eyebrow,
-#filters .filter-heading h2,
-#filters .filter-note {
-    display: none;
-}
-
-#filters .filter-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-#filters .filter-control {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-width: 0;
-    font-size: 0.76rem;
-}
-
-#filters .filter-control select {
-    min-height: 36px;
-    padding: 0.35rem 1.8rem 0.35rem 0.55rem;
-}
-
-#filters .text-button {
-    white-space: nowrap;
-    font-size: 0.76rem;
-}
 
 .summary-grid {
     margin: 1rem 0 0;
@@ -1190,9 +1106,10 @@ h2:focus-visible {
 }
 
 .story-chapter {
-    margin: 2.35rem 0;
-    padding: 0 0 1.6rem;
-    border-bottom: 1px solid var(--line);
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+    scroll-margin-top: var(--header-h);
 }
 
 .chapter-heading {
@@ -1210,30 +1127,8 @@ h2:focus-visible {
     margin: 0.75rem auto 0;
     color: var(--muted);
     font-size: 1.05rem;
-    line-height: 1.7;
 }
-
-.chart-wrap {
-    min-height: 230px;
-}
-
-#road-user-chart,
-#road-user-trend-chart {
-    display: block !important;
-    width: 100%;
-    min-width: 0;
-    min-height: 360px;
-}
-
-#road-user-chart > svg,
-#road-user-trend-chart > svg {
-    display: block !important;
-    width: 100%;
-    min-height: 340px;
-}
-
-.story-chapter > .chart-wrap,
-.demographic-panel > .chart-wrap {
+.story-chapter > .chart-wrap{
     margin: 1.25rem 0;
 }
 
@@ -1266,21 +1161,6 @@ h2:focus-visible {
     margin-bottom: 0;
 }
 
-.demographic-comparison {
-    margin-top: 2.5rem;
-}
-
-.demographic-year-control {
-    max-width: 320px;
-    margin: 0 auto 2rem;
-}
-
-.demographic-view {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-}
-
 :root {
     --donut-male: #d9e2e9;
     --donut-female: #cbd6de;
@@ -1301,30 +1181,6 @@ h2:focus-visible {
     width: 100%;
     margin: 0 auto;
 }
-
-.demographic-sex-panel,
-.demographic-step {
-    min-width: 0;
-    padding: 1rem 0;
-    border-top: 1px solid var(--line);
-}
-
-.demographic-sex-panel h3,
-.demographic-step h3 {
-    margin: 0 0 0.5rem;
-    color: var(--navy);
-    font-size: 1.08rem;
-    text-align: center;
-}
-
-.sex-chart-slot {
-    min-height: 400px;
-    overflow: visible;
-    cursor: pointer;
-}
-
-.sex-chart-slot svg { width: 100%; height: auto; overflow: visible; }
-.sex-chart-visual { pointer-events: none; }
 .donut-animation-layer,
 .age-donut-leader-lines,
 .age-donut-leader-labels { pointer-events: none; }
@@ -1332,14 +1188,6 @@ h2:focus-visible {
 .donut-sex-name { font-size: 1.05rem; }
 .donut-sex-count { font-size: 1rem; }
 .donut-sex-share { font-size: 0.9rem; }
-.age-trajectory-panel { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.age-trajectory-panel h3 { color: var(--navy); text-align: center; }
-#age-sex-trajectory-chart { width: 100%; max-width: none; min-height: 410px; }
-#age-sex-trajectory-chart > svg { display: block; width: 100%; height: auto; }
-.age-trajectory-legend text { fill: var(--chart-label); font-size: 0.72rem; }
-.age-trajectory-area { stroke: var(--surface); stroke-width: 1.5px; fill-opacity: 0.88; }
-.age-trajectory-area.age-female { fill-opacity: 0.92; }
-.age-trajectory-legend rect { stroke: var(--surface); stroke-width: 1px; }
 .jurisdiction-region polygon { cursor: pointer; transition: filter 160ms ease, stroke-width 160ms ease; }
 .jurisdiction-region polygon:hover,
 .jurisdiction-region polygon:focus-visible { filter: brightness(1.12); stroke: var(--focus-ring); stroke-width: 5px !important; outline: none; }
@@ -1368,12 +1216,6 @@ h2:focus-visible {
 .jurisdiction-visual-pair .chart-wrap { min-height: 400px; }
 .jurisdiction-visual-pair .chart-wrap > svg { display: block; width: 100%; height: auto; }
 .jurisdiction-year-bar { transition: opacity 140ms ease; }
-:root:not([data-theme="dark"]) .age-trajectory-panel .grid line { stroke: #111; stroke-opacity: 0.46; }
-:root:not([data-theme="dark"]) .age-trajectory-panel .axis path,
-:root:not([data-theme="dark"]) .age-trajectory-panel .axis line { stroke: #111; }
-:root:not([data-theme="dark"]) .age-trajectory-panel .axis text,
-:root:not([data-theme="dark"]) .age-trajectory-value { fill: #111 !important; }
-.age-trajectory-value { fill: var(--chart-label); font-size: 11px !important; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 
 .trend-chart-heading {
     display: flex;
@@ -1540,90 +1382,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
     margin: 2rem 0 1rem;
 }
 
-/* Step 2 keeps the comparison controls above two side-by-side charts. */
-.relative-change-layout {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 1.1rem;
-}
-
-.relative-change-main,
-.relative-change-trend,
-.relative-change-sidebar {
-    min-width: 0;
-}
-
-.relative-change-trend {
-    padding-left: 1.1rem;
-    border-left: 1px solid var(--line);
-}
-
-.relative-change-main > .chapter-heading {
-    margin-left: 0;
-    text-align: left;
-}
-
-.relative-change-sidebar #filters {
-    display: block;
-    margin: 0;
-    padding: 0.8rem;
-    box-shadow: none;
-}
-
-.relative-change-sidebar #filters .filter-heading .eyebrow,
-.relative-change-sidebar #filters .filter-heading h2,
-.relative-change-sidebar #filters .filter-note {
-    display: block;
-}
-
-.relative-change-sidebar #filters .filter-heading h2 {
-    margin-bottom: 0;
-    font-size: 1rem;
-}
-
-.relative-change-sidebar #filters .filter-heading .eyebrow {
-    margin-bottom: 0.25rem;
-}
-
-.relative-change-sidebar #filters .filter-controls {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-    margin-top: 0.75rem;
-}
-
-.relative-change-sidebar #filters .filter-control {
-    display: grid;
-    gap: 0.25rem;
-}
-
-.relative-change-sidebar #filters .filter-control select {
-    width: 100%;
-}
-
-.relative-change-sidebar #filters .filter-note {
-    margin: 0.6rem 0 0;
-    font-size: 0.72rem;
-}
-
-.relative-change-sidebar .summary-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.6rem;
-    margin-top: 0.7rem;
-}
-
-.relative-change-sidebar .summary-card {
-    min-height: 0;
-    padding: 0.7rem 0.85rem;
-}
-
-.relative-change-sidebar .summary-value {
-    margin: 0.15rem 0;
-    font-size: 1.45rem;
-}
-
 .unified-sex-donut {
     width: min(100%, 1040px);
     min-height: 520px;
@@ -1635,7 +1393,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
 .unified-sex-donut svg {
     display: block;
     width: 100%;
-    min-width: 900px;
+    min-width: 0;
     height: auto;
     overflow: visible;
 }
@@ -1710,23 +1468,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
 }
 
 @media (max-width: 760px) {
-    .relative-change-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .relative-change-main > .chapter-heading {
-        text-align: center;
-        margin-right: auto;
-        margin-left: auto;
-    }
-
-    .relative-change-sidebar .summary-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .relative-change-sidebar .summary-card:last-child {
-        grid-column: 1 / -1;
-    }
 
     .unified-sex-donut { min-height: 520px; }
     .donut-leader-label { font-size: 0.68rem; }
@@ -1734,16 +1475,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
     .trend-chart-heading .trend-legend { justify-content: flex-start; }
     .page-shell {
         padding-top: 2rem;
-    }
-
-    #filters .filter-controls {
-        display: grid;
-        grid-template-columns: 1fr;
-        width: 100%;
-    }
-
-    #filters .filter-heading {
-        flex-wrap: wrap;
     }
 
     .story-chapter {
@@ -1761,32 +1492,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
     .context-filter-control { order: 3; width: 100%; justify-content: space-between; }
     .context-filter-control select { width: min(60vw, 260px); }
 
-    .sex-chart-slot { min-height: 340px; }
-    .age-trajectory-value { font-size: 0.62rem !important; }
-
 }
-
-.relative-change-sidebar { order: -1; width: 100%; }
-.relative-change-sidebar .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.relative-change-sidebar .summary-card:last-child { grid-column: auto; }
-.relative-change-sidebar #filters .filter-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .story-callout { width: min(100%, 1000px); max-width: 1000px; margin: 1.5rem auto 0; }
 .donut-leader-line { stroke: var(--donut-leader); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
 .donut-leader-line.is-active { stroke: var(--donut-leader); stroke-width: 3.5px; }
 
-@media (max-width: 640px) {
-    .relative-change-sidebar .summary-grid { grid-template-columns: 1fr; }
-    .relative-change-sidebar .summary-card:last-child { grid-column: auto; }
-    .relative-change-sidebar #filters .filter-controls { grid-template-columns: 1fr; }
-}
 
-@media (max-width: 760px) {
-    .relative-change-trend {
-        padding: 1.2rem 0 0;
-        border-top: 1px solid var(--line);
-        border-left: 0;
-    }
-}
 
 /* Cycling policy evidence and illustrative street layouts. */
 #cycling-policies {
@@ -1860,44 +1571,19 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
 #cycling-policies .cp-evidence a { display: inline-block; padding: 6px 0; }
 
 /* Compact editorial dashboard refinements. */
-.story-chapter { margin: 1.35rem 0; padding-bottom: 1rem; }
 .chapter-heading { margin-bottom: .75rem; }
 .chapter-deck { margin-top: .45rem; font-size: .96rem; line-height: 1.5; }
 .story-callout { margin-top: .8rem; padding: .8rem 1rem; }
-.relative-change-sidebar { margin-bottom: .65rem; }
-.relative-change-sidebar #filters { padding: .7rem .85rem; }
-.relative-change-sidebar .summary-card { padding: .55rem .7rem; }
-.relative-change-layout { gap: .85rem; }
-.relative-change-main, .relative-change-trend { padding: .7rem; border: 1px solid var(--card-nested-border); border-radius: 8px; background: var(--card-nested-background); }
-.relative-change-trend { border-left: 1px solid var(--card-nested-border); }
-#road-user-chart, #road-user-trend-chart { min-height: 270px; }
-#road-user-chart > svg, #road-user-trend-chart > svg { max-height: 290px; }
-.demographic-year-control { margin: 0 auto .7rem; }
-.demographic-chart-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .8rem; align-items: stretch; }
-.demographic-chart-grid > section, .demographic-chart-grid > .demographic-view { min-width: 0; margin: 0; padding: .75rem; border: 1px solid var(--card-nested-border); border-radius: 8px; background: var(--card-nested-background); }
-.demographic-chart-grid > .demographic-sex-detail { min-width: 0; padding: .75rem; border: 1px solid var(--card-nested-border); border-radius: 8px; background: var(--card-nested-background); }
-.demographic-chart-grid > .age-trajectory-panel { padding: .45rem .1rem; }
 .age-group-top-five { margin: .4rem .2rem 0; padding-left: 1.35rem; text-align: left; }
 .age-group-top-five li { display: flex; justify-content: space-between; gap: .8rem; padding: .18rem .3rem; border-bottom: 1px solid var(--line); }
 .age-group-top-five li.is-focus-age { color: var(--chart-primary); font-weight: 800; }
 .intro .story-callout { width: min(100%, 1100px); max-width: 1100px; margin-right: auto; margin-left: auto; text-align: center; }
 .intro .story-callout ul { display: inline-block; text-align: left; }
-.demographic-chart-grid h3 { margin: 0 0 .25rem; text-align: left; font-size: .95rem; }
-.demographic-chart-grid .chart-description { margin: .3rem 0; font-size: .76rem; }
-#age-sex-trajectory-chart { min-height: 250px; }
-#age-sex-trajectory-chart > svg { max-height: 285px; }
-.demographic-view { display: block; }
 .unified-sex-layout { max-width: none; }
 .unified-sex-donut { min-height: 0; width: 100%; overflow: visible; }
 .unified-sex-donut svg { min-width: 0; width: 100%; }
-.demographic-sex-detail .pictogram-panel { max-width: none; margin: .35rem 0 0; padding: .55rem 0 0; border-top: 1px solid var(--line); text-align: left; }
-.demographic-sex-detail .pictogram-panel h3 { margin: 0; }
-.demographic-chart-grid .ratio-label { font-size: .9rem; text-align: left; }
-.demographic-chart-grid .ratio-legend { justify-content: flex-start; font-size: .72rem; }
-.demographic-chart-grid .pictogram-panel .chart-wrap { min-height: 66px; }
 .ratio-legend-person { display: block; width: 14px; height: 19px; flex: 0 0 14px; }
 .series-end-label { font-size: 11px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
-.age-trajectory-point.is-focus-age { stroke: var(--focus-ring); stroke-width: 3px; r: 6px; }
 .donut-leader-label.is-focus-age { fill: var(--series-vermilion); font-weight: 900; }
 .jurisdiction-visual-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .jurisdiction-visual-pair.has-jurisdiction > [aria-labelledby="road-user-composition-title"] { display: block; animation: none; }
@@ -1910,15 +1596,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
 .jurisdiction-region:focus-visible { outline: none; stroke: var(--focus-ring) !important; stroke-width: 2.5px !important; }
 .sex-slice-hit-target:focus, .age-slice-hit-target:focus { filter: none; outline: none; }
 
-@media (max-width: 980px) {
-    .demographic-chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .demographic-chart-grid > .demographic-sex-detail { grid-column: 1 / -1; }
-}
 @media (max-width: 720px) {
-    .relative-change-layout, .demographic-chart-grid,
-    .jurisdiction-visual-pair { grid-template-columns: 1fr; }
-    .demographic-chart-grid > .demographic-sex-detail { grid-column: auto; }
-    .relative-change-trend { border-left: 1px solid var(--card-nested-border); }
+    .jurisdiction-visual-pair{ grid-template-columns: 1fr; }
 }
 #context-filter-bar { display: none !important; }
 @media (max-width: 480px) {
@@ -1951,120 +1630,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
     max-width: 100%;
 }
 
-.demographic-toolbar {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin: 1.2rem 0;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-}
-
-.demographic-toolbar .filter-control {
-    flex: 1 1 200px;
-    max-width: 330px;
-    min-width: 0;
-    margin: 0;
-}
-
-.demographic-toolbar .text-button {
-    min-height: 42px;
-    padding: 0.5rem;
-}
-
-.demographic-kpis {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-.demographic-kpi {
-    min-width: 0;
-    padding: 1rem 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-}
-
-.demographic-kpi-focus {
-    border-top: 3px solid var(--chart-primary);
-}
-
-.demographic-kpi .summary-value {
-    margin: 0.3rem 0;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-}
-
-.demographic-kpi .summary-note {
-    margin-bottom: 0;
-}
-
-.demographic-scope {
-    margin: 1rem 0 0.6rem;
-    color: var(--teal);
-    font-size: 0.85rem;
-    font-weight: 750;
-}
-
-#cyclist-dashboard .demographic-chart-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 1rem;
-}
-
-#cyclist-dashboard .demographic-chart-grid > .age-trajectory-panel,
-#cyclist-dashboard .demographic-chart-grid > .demographic-sex-detail {
-    grid-column: auto;
-    min-width: 0;
-    margin: 0;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-}
-
-#cyclist-dashboard .demographic-chart-grid h3 {
-    font-size: 1rem;
-    line-height: 1.4;
-    text-align: left;
-}
-
 #cyclist-dashboard .chart-description {
     font-size: 0.8rem;
     line-height: 1.55;
 }
 
-#cyclist-dashboard #age-sex-trajectory-chart {
-    min-height: 0;
-    margin-top: 0.8rem;
-}
 
-#cyclist-dashboard #age-sex-trajectory-chart > svg {
-    max-height: none;
-    width: 100%;
-    height: auto;
-}
 
 .age-selection-band {
     fill: var(--chart-primary);
     fill-opacity: 0.08;
     pointer-events: none;
-}
-
-.demographic-insight {
-    margin: 1rem 0 0;
-    padding: 0.8rem;
-    border-left: 3px solid var(--chart-primary);
-    background: var(--card-nested-background);
-    color: var(--navy);
-    font-size: 0.85rem;
-    line-height: 1.6;
 }
 
 #cyclist-dashboard .unified-sex-donut {
@@ -2111,238 +1687,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
     min-height: 0;
 }
 
-.demographic-data-note {
-    margin: 1rem 0 0;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.78rem;
-    line-height: 1.6;
-}
 
-@media (max-width: 760px) {
-    #cyclist-dashboard .demographic-chart-grid {
-        grid-template-columns: 1fr;
-    }
 
-    .demographic-kpis {
-        gap: 0.5rem;
-    }
-
-    .demographic-kpi {
-        padding: 0.75rem;
-    }
-
-    .demographic-kpi .summary-label {
-        font-size: 0.65rem;
-    }
-
-    .demographic-kpi .summary-note {
-        font-size: 0.7rem;
-    }
-}
-
-@media (min-width: 761px) and (max-width: 1100px) {
-    #cyclist-dashboard .demographic-chart-grid > .age-trajectory-panel,
-    #cyclist-dashboard .demographic-chart-grid > .demographic-sex-detail {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 480px) {
-    .demographic-kpis {
-        grid-template-columns: 1fr;
-    }
-
-    .demographic-toolbar {
-        align-items: stretch;
-        gap: 0.6rem;
-    }
-
-    .demographic-toolbar .filter-control {
-        flex-basis: 100%;
-        max-width: none;
-    }
-
-    #cyclist-dashboard .demographic-chart-grid > .age-trajectory-panel,
-    #cyclist-dashboard .demographic-chart-grid > .demographic-sex-detail {
-        padding: 0.65rem;
-    }
-}
-/* Road-user dashboard. */
-#road-user-dashboard > .chapter-heading {
-    max-width: 100%;
-}
-
-#road-user-dashboard .relative-change-sidebar {
-    margin: 0 0 1rem;
-}
-
-#road-user-dashboard #filters {
-    padding: 1rem;
-    border-radius: 10px;
-    background: var(--surface);
-}
-
-#road-user-dashboard #filters .filter-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-#road-user-dashboard #filters .filter-control select {
-    min-height: 42px;
-}
-
-#road-user-dashboard .summary-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 1rem 0 0;
-}
-
-#road-user-dashboard .summary-card {
-    min-width: 0;
-    min-height: 130px;
-    padding: 1rem;
-    border-radius: 10px;
-}
-
-#road-user-dashboard .summary-card:last-child {
-    grid-column: auto;
-}
-
-#road-user-dashboard .summary-value {
-    margin: 0.3rem 0;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-#road-user-dashboard .summary-note {
-    margin-bottom: 0;
-}
-
-#road-user-dashboard .relative-change-layout {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    align-items: stretch;
-}
-
-#road-user-dashboard .relative-change-main,
-#road-user-dashboard .relative-change-trend {
-    display: grid;
-    grid-template-rows: 100px 80px 340px 1fr;
-    min-width: 0;
-    margin: 0;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-}
-
-#road-user-dashboard .road-dashboard-card-heading {
-    margin: 0;
-}
-
-#road-user-dashboard .road-dashboard-card-heading h3 {
-    margin: 0 0 0.45rem;
-    color: var(--navy);
-    font-size: 1rem;
-    line-height: 1.4;
-    letter-spacing: normal;
-}
-
-#road-user-dashboard .chart-description,
-#road-user-dashboard .chart-data-note {
-    margin: 0;
-    max-width: none;
-    color: var(--muted);
-    font-size: 0.8rem;
-    line-height: 1.55;
-}
-
-#road-user-dashboard .road-dashboard-chart-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0.5rem 0;
-}
-
-#road-user-dashboard .road-dashboard-series-note {
-    margin: 0;
-    color: var(--navy-soft);
-    font-size: 0.75rem;
-    font-weight: 650;
-}
-
-#road-user-dashboard .trend-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.4rem 1rem;
-    margin: 0;
-}
-
-#road-user-dashboard .trend-legend-item {
-    font-size: 0.75rem;
-}
-
-#road-user-dashboard #road-user-chart,
-#road-user-dashboard #road-user-trend-chart {
-    width: 100%;
-    height: 340px;
-    min-height: 0;
-    margin: 0;
-}
-
-#road-user-dashboard #road-user-chart > svg,
-#road-user-dashboard #road-user-trend-chart > svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    max-height: none;
-}
-
-#road-user-dashboard .road-dashboard-card-footer {
-    padding-top: 0.9rem;
-}
-
-#road-user-dashboard .road-dashboard-card-footer .empty-state {
-    margin-top: 0.5rem;
-}
-
-@media (max-width: 900px) {
-    #road-user-dashboard .relative-change-layout {
-        grid-template-columns: 1fr;
-    }
-
-    #road-user-dashboard .relative-change-main,
-    #road-user-dashboard .relative-change-trend {
-        grid-template-rows: auto auto 340px auto;
-    }
-
-    #road-user-dashboard .road-dashboard-chart-meta {
-        min-height: 60px;
-    }
-}
-
-@media (max-width: 600px) {
-    #road-user-dashboard .summary-grid,
-    #road-user-dashboard #filters .filter-controls {
-        grid-template-columns: 1fr;
-    }
-
-    #road-user-dashboard .summary-card {
-        min-height: 0;
-    }
-
-    #road-user-dashboard .relative-change-main,
-    #road-user-dashboard .relative-change-trend {
-        padding: 0.7rem;
-    }
-}
 /* Story revision. Selectors are scoped so the jurisdiction section keeps its existing styling. */
 .action-intro { max-width: 1060px; margin-inline: auto; padding-bottom: 1.8rem; }
 .action-intro h1 { max-width: 950px; margin-inline: auto; }
@@ -2476,6 +1822,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
 /* Story 3: compact viewport stages, data-first charts, and the existing visual identity. */
 :root {
   --header-h: 76px;
+  --content-max: 1600px;
   --chart-primary: #0072B2;
   --chart-secondary: #D55E00;
   --series-orange: #D55E00;
@@ -2487,18 +1834,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 112px; }
 }
 :root[data-theme="dark"] { --chart-secondary:#D55E00; --series-orange:#D55E00; --series-vermilion:#D55E00; --focus-ring:#FFD166; }
 html { scroll-padding-top:var(--header-h); }
-body { font-size:18px; }
+body { font-size:clamp(1rem, 1.1vw, 1.125rem); }
 .site-header { position:sticky; top:0; z-index:20; }
-.header-inner { min-height:var(--header-h); }
-.header-nav { gap:clamp(.45rem,1.2vw,1.2rem); }
-.header-nav a { white-space:nowrap; }
-.page-shell { max-width:1600px; padding:clamp(16px,2vw,30px) clamp(16px,3vw,42px) 40px; }
-.intro.step-stage { min-height:calc(100svh - var(--header-h)); display:flex; flex-direction:column; justify-content:center; gap:clamp(.55rem,1.3vh,1rem); padding-block:clamp(12px,3vh,34px); }
-.intro h1 { max-width:1000px; font-size:clamp(2.2rem,4.5vw,4.6rem); line-height:1.08; margin:.1rem 0; }
+.header-nav a { white-space:normal; }
+.page-shell { width:min(1280px, calc(100% - clamp(2rem, 6vw, 5rem))); max-width:100%; min-width:0; margin-inline:auto; padding:clamp(16px,2vw,30px) 0 40px; }
+.intro.step-stage { min-height:min(760px, calc(100svh - var(--header-h))); display:flex; flex-direction:column; justify-content:center; gap:clamp(.55rem,1.3vh,1rem); padding-block:clamp(12px,3vh,34px); }
+.intro h1 { max-width:1000px; font-size:clamp(2rem,4vw,4rem); line-height:1.08; margin:.1rem 0; }
 .intro-copy { max-width:980px; font-size:clamp(1.08rem,1.5vw,1.35rem); line-height:1.45; }
 .intro-subtitle { margin:.5rem 0 0; font-size:clamp(1.15rem,1.6vw,1.5rem); }
 .audience-note { font-size:1rem; margin:.1rem 0; }
-.story-jumps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:.2rem 0 0; }
+.story-jumps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:1rem; margin:.2rem 0 0; }
 .story-jumps a { display:flex; align-items:flex-start; gap:.8rem; min-height:94px; padding:1rem; border:1px solid var(--line); border-radius:14px; color:var(--ink); background:var(--surface); text-decoration:none; box-shadow:var(--shadow-card); }
 .story-jumps a:hover { border-color:var(--chart-secondary); transform:translateY(-2px); }
 .story-jumps a:focus-visible, .header-nav a:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; }
@@ -2507,15 +1852,16 @@ body { font-size:18px; }
 .story-jumps strong { font-size:1.08rem; }
 .story-jumps small { font-size:.92rem; line-height:1.4; }
 .story-sections { display:block; }
-.story-chapter { margin:0; padding:0; scroll-margin-top:var(--header-h); }
-.step-stage { height:calc(100svh - var(--header-h)); min-height:560px; display:grid; grid-template-rows:auto auto auto minmax(0,1fr) auto; gap:clamp(.35rem,1vh,.75rem); padding:clamp(10px,1.8vh,20px) 0; overflow:hidden; }
+.story-sections, .story-chapter, .step-stage, .finding-action-grid, .chart-panel, .chart-stage,
+.chart-wrap, .story-chart, .age-chart-panel, .age-chart-panel-body, .donut-content { min-width:0; max-width:100%; }
+.step-stage { min-height:560px; display:grid; grid-template-rows:auto auto auto minmax(0,1fr) auto; gap:clamp(.35rem,1vh,.75rem); padding:clamp(10px,1.8vh,20px) 0; }
 .chapter-heading { min-width:0; }
 .chapter-heading .eyebrow { margin:0 0 .18rem; font-size:.78rem; }
-.chapter-heading h2 { max-width:1200px; margin:.1rem 0 .22rem; font-size:clamp(1.35rem,2.2vw,1.9rem); line-height:1.16; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.chapter-deck { margin:0; font-size:1rem; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.story-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.7rem; margin:0; padding:.5rem 0; border-block:1px solid var(--line); }
+.chapter-heading h2 { max-width:100%; margin:.1rem 0 .22rem; font-size:clamp(1.2rem,1.8vw,1.6rem); line-height:1.2; }
+.chapter-deck { margin:0; font-size:1rem; line-height:1.3; }
+.story-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem; margin:0; padding:.25rem 0; border-block:1px solid var(--line); }
 .story-metrics > div { min-width:0; display:flex; flex-direction:column; justify-content:center; gap:.12rem; }
-.story-stat { color:var(--navy); font-size:clamp(1.6rem,2.6vw,2.3rem); font-weight:780; line-height:1.08; font-variant-numeric:tabular-nums; }
+.story-stat { color:var(--navy); font-size:clamp(1.3rem,2vw,1.8rem); font-weight:780; line-height:1.08; font-variant-numeric:tabular-nums; }
 .story-metrics > div > span { color:var(--muted); font-size:.9rem; line-height:1.2; }
 .sparkline-tile { min-width:0; display:flex; align-items:center; gap:.5rem; }
 .sparkline-chart { width:min(45%,120px); height:38px; flex:0 0 auto; }
@@ -2530,7 +1876,7 @@ body { font-size:18px; }
 .chart-stage { min-height:0; height:100%; }
 .story-chart, .chart-panel, .donut-panel { min-width:0; min-height:0; }
 .chart-stage > .story-chart, .chart-panel > .story-chart { width:100%; height:100%; margin:0; padding:0; }
-.story-chart svg { display:block; width:100%; height:100%; overflow:visible; }
+.story-chart > svg { display:block; width:100%; max-width:100%; height:100%; overflow:visible; }
 .story-chart .axis text, .story-chart .story-axis-label { fill:var(--chart-text); font-size:12px; }
 .story-chart .story-value { fill:var(--ink); font-size:12px; font-weight:650; }
 .story-chart .grid line { stroke:var(--chart-grid); }
@@ -2586,7 +1932,26 @@ body { font-size:18px; }
 .status-banner { position:fixed; z-index:30; top:calc(var(--header-h) + .5rem); left:50%; transform:translateX(-50%); width:min(720px,calc(100% - 2rem)); display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.6rem 1rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); box-shadow:var(--shadow-card); }
 .status-banner[hidden] { display:none; }.status-banner button { min-width:44px; min-height:44px; }
 .tooltip { z-index:40; max-width:270px; font-size:.9rem; }
-.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Keep native table semantics without letting table layout expand the clipped box. */
+.sr-only:is(table) {
+    display: block;
+    width: 1px;
+    min-width: 0;
+    max-width: 1px;
+}
 .story-references { scroll-margin-top:var(--header-h); }.reference-list p { scroll-margin-top:calc(var(--header-h) + .5rem); }
 @media (min-width:1000px) and (min-height:600px) {
   .story-chapter { min-height:calc(100svh - var(--header-h)); }
@@ -2594,16 +1959,18 @@ body { font-size:18px; }
 }
 @media (max-width:999px), (max-height:599px) {
   .intro.step-stage { min-height:0; }
-  .step-stage { height:auto; min-height:0; overflow:visible; display:flex; flex-direction:column; }
+  .step-stage { min-height:0; display:flex; flex-direction:column; }
   .chart-stage { height:clamp(300px,55vh,540px); min-height:300px; }
-  .state-chart-grid { height:auto; min-height:540px; }
-  .age-dual-donuts { min-height:380px; }
+  .state-chart-grid { height:auto; min-height:0; }
+  .age-dual-donuts { min-height:0; }
 }
 @media (max-width:800px) {
-  .header-inner { align-items:flex-start; flex-direction:column; gap:.4rem; padding:.5rem 1rem; }
-  .header-nav { width:100%; overflow-x:auto; gap:.9rem; padding:.25rem 0; }
+  .header-inner { align-items:flex-start; flex-direction:column; gap:.4rem; padding:.5rem 0; }
+  .header-nav { justify-content:start; gap:.9rem; padding:.25rem 0; }
   .header-nav a { font-size:.85rem; }
-  .story-jumps { grid-template-columns:1fr; }
+  .header-nav { min-width:0; max-width:100%; flex-wrap:wrap; overflow:visible; }
+  .header-nav > * { flex:0 1 auto; }
+  .story-jumps { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
   .story-jumps a { min-height:70px; }
   .state-chart-grid, .age-dual-donuts { grid-template-columns:1fr; }
   .state-chart-grid { min-height:0; }
@@ -2617,8 +1984,18 @@ body { font-size:18px; }
   .policy-card .evidence-limit { grid-column:2; }
 }
 @media (max-width:560px) {
-  .page-shell { padding-inline:14px; }
-  .chapter-deck { white-space:normal; }
+  html, body { width:100%; max-width:100%; }
+  .page-shell { width:100%; max-width:100%; padding:12px 14px 32px; }
+  .story-chapter { width:100%; }
+  .step-stage { width:100%; }
+  .chart-stage { width:100%; height:clamp(300px,52svh,420px); }
+  #priority-story #national-chart { width:100%; min-width:0; }
+  #priority-story #national-chart > svg { width:100%; height:100%; }
+  .chapter-heading, .chapter-deck, .story-controls, .story-metrics, .finding-action-grid { min-width:0; max-width:100%; }
+  .finding-action-grid > section { min-width:0; overflow-wrap:anywhere; }
+  .state-chart-grid, .state-chart-grid > section, .chart-panel { min-width:0; max-width:100%; }
+  #jurisdiction-map-chart, #jurisdiction-user-bars-chart { width:100%; min-width:0; max-width:100%; }
+
   .story-metrics { gap:.45rem; }
   .story-stat { font-size:clamp(1.35rem,7vw,1.8rem); }
   .story-metrics > div > span { font-size:.78rem; }
@@ -2647,7 +2024,6 @@ body { font-size:18px; }
 .age-story .donut-panel { overflow:hidden; }
 
 .evidence-text strong { color:var(--ink); }
-.policy-card .rationale { grid-column:3; color:var(--muted); font-size:.9rem; }
 .state-map-label { fill:var(--ink); stroke:var(--surface); stroke-width:3px; paint-order:stroke; font-size:11px; font-weight:800; }
 
 .tooltip { opacity:0; transition:opacity 120ms ease; }
@@ -2661,8 +2037,6 @@ body { font-size:18px; }
 .chapter-heading .eyebrow { font-size:.7rem; }
 .chapter-heading h2 { font-size:clamp(1.2rem,1.8vw,1.6rem); }
 .chapter-deck { font-size:.88rem; }
-.story-metrics { gap:.45rem; padding:.25rem 0; }
-.story-stat { font-size:clamp(1.3rem,2vw,1.8rem); }
 .story-metrics > div > span, .story-select, .view-switch button { font-size:.82rem; }
 .chart-panel h3, .donut-panel h3 { font-size:.9rem; }
 .chart-hint, .read-care { font-size:.78rem; }
@@ -2694,7 +2068,7 @@ body { font-size:18px; }
 .age-chart-panel-body .donut-content { min-height:clamp(420px,62svh,680px); grid-template-columns:minmax(0,2fr) minmax(220px,1fr); }
 .age-chart-panel-body .donut-content > .story-chart { width:100%; height:100%; min-height:400px; }
 .age-chart-panel-body .age-donut-legend { align-content:center; }
-#jurisdiction-map-chart.story-chart { display:grid; place-items:center; width:100%; height:clamp(320px,46svh,540px); min-height:300px; flex:1 1 auto; overflow:hidden; }
+#jurisdiction-map-chart.story-chart { display:grid; place-items:center; width:100%; height:clamp(320px,46svh,540px); min-height:300px; flex:0 0 auto; overflow:hidden; }
 #jurisdiction-map-chart.story-chart > svg { display:block; width:100%; height:100%; max-width:100%; max-height:100%; }
 #jurisdiction-map-chart .region { vector-effect:non-scaling-stroke; }
 #jurisdiction-map-chart .state-map-label { font-size:12px; font-weight:800; paint-order:stroke; stroke:var(--surface); stroke-width:3px; }
@@ -2713,6 +2087,8 @@ body { font-size:18px; }
 #jurisdiction-user-bars-chart .state-bar.NSW { fill:url(#bars-nsw-hatch); }
 #jurisdiction-map-chart .region[role="button"] { cursor:pointer; }
 #jurisdiction-map-chart .map-callout { fill:var(--ink); stroke:var(--surface); }
+#supplementary.state-story .state-chart-grid #jurisdiction-user-bars-chart.story-chart { height:clamp(360px,50svh,600px); min-height:360px; flex:0 0 auto; }
+#supplementary.state-story .state-chart-grid #jurisdiction-user-bars-chart.story-chart > svg { display:block; width:100%; height:100%; }
 /* Keep the age highlight inside the chart and use solid donut slices. */
 .donut-highlight-badge { pointer-events:none; }
 .donut-highlight-badge rect { filter:drop-shadow(0 1px 3px rgb(16 42 67 / 15%)); }
@@ -2725,7 +2101,7 @@ body { font-size:18px; }
 #supplementary.state-story .state-metrics .metric-subline { margin-top:.08rem; font-size:.66rem; }
 #supplementary.state-story .state-chart-grid { grid-template-columns:1fr 1fr; gap:.65rem; }
 #supplementary.state-story .state-chart-grid h3 { min-height:0; margin:.1rem 0; font-size:.9rem; }
-#jurisdiction-map-chart.story-chart { height:clamp(360px,50svh,600px); min-height:340px; }
+#jurisdiction-map-chart.story-chart { height:clamp(360px,50svh,600px); min-height:340px; flex:0 0 auto; }
 /* Keep pattern and problem copy readable without crowding the charts above. */
 .finding-action-grid > .finding-card p:not(.card-kicker),
 .finding-action-grid > .problem-card p { font-size:.86rem; line-height:1.4; }
@@ -2735,6 +2111,8 @@ body { font-size:18px; }
   #supplementary.state-story .state-chart-grid { grid-template-columns:1fr; }
   #supplementary.state-story .state-metrics .story-stat { font-size:1.2rem; }
   #jurisdiction-map-chart.story-chart { height:390px; }
+  #supplementary.state-story .state-chart-grid { min-height:0; }
+  #jurisdiction-user-bars-chart.story-chart { height:350px; min-height:350px; }
 }
 /* Policy detail copy stays secondary to the data. */
 .policy-card .evidence-text, .policy-card details p, .policy-card .proposed-action,
@@ -2742,7 +2120,9 @@ body { font-size:18px; }
 .policy-card .evidence-text strong { font-size:1rem; }
 .policy-card summary { font-size:.84rem; }
 /* The state bars touch within each year; labels live in the shared hover card. */
-#jurisdiction-user-bars-chart .state-bar { stroke:none !important; }
+#jurisdiction-user-bars-chart .state-bar { transition:opacity 180ms ease, filter 180ms ease; }
+#jurisdiction-user-bars-chart .state-bar.is-focused { opacity:1 !important; filter:drop-shadow(0 1px 2px rgb(16 42 67 / 48%)); }
+#jurisdiction-user-bars-chart .state-bar.is-muted { opacity:.22 !important; }
 /* Small entrances bring charts to life without animating the map. */
 @keyframes chart-panel-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 .chart-panel-enter { animation:chart-panel-enter 300ms ease-out both; }
@@ -2779,12 +2159,12 @@ body { font-size:18px; }
 @media (max-width:1100px) and (min-width:801px) {
   .header-inner { width:calc(100% - 32px); gap:.65rem; }
   .brand { flex:0 0 auto; font-size:.88rem; }
-  .header-nav { min-width:0; max-width:72vw; overflow-x:auto; scrollbar-width:thin; gap:.7rem; }
-  .header-nav > * { flex:0 0 auto; }
+  .header-nav { min-width:0; max-width:100%; flex-basis:100%; flex-wrap:wrap; justify-content:flex-start; overflow:visible; gap:.7rem; }
+  .header-nav > * { flex:0 1 auto; }
 }
 @media (max-width:800px) {
-  .header-nav { min-width:0; scrollbar-width:thin; scroll-padding-inline:1rem; }
-  .header-nav > * { flex:0 0 auto; }
+  .header-nav { min-width:0; flex-wrap:wrap; overflow:visible; scroll-padding-inline:1rem; }
+  .header-nav > * { flex:0 1 auto; }
   .age-chart-toolbar { flex-wrap:wrap; gap:.35rem .6rem; }
   .age-chart-tabs { flex-basis:100%; }
   .age-year-select { margin-left:auto; }
@@ -2827,21 +2207,23 @@ body { font-size:18px; }
   .age-year-select { margin-left:auto; }
 }
 .site-header { container-type:inline-size; container-name:site-header; }
-.header-inner { width:min(1180px,calc(100% - 32px)); min-width:0; }
-.header-nav { flex:1 1 auto; min-width:0; max-width:100%; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
-.header-nav > * { flex:0 0 auto; }
 @container site-header (max-width:1100px) and (min-width:761px) {
   .header-inner { width:calc(100% - 32px); gap:.65rem; }
-  .header-nav { max-width:100%; gap:.7rem; }
+  .header-nav { max-width:100%; gap:.7rem; flex-basis:100%; flex-wrap:wrap; justify-content:flex-start; overflow:visible; }
 }
 @container site-header (max-width:760px) {
-  .header-inner { width:calc(100% - 24px); align-items:stretch; flex-direction:column; gap:.4rem; padding:.5rem 0; }
-  .header-nav { width:100%; max-width:100%; gap:.75rem; padding:.3rem 0; scroll-padding-inline:1rem; }
+  .header-inner { width:calc(100% - 24px); align-items:flex-start; flex-direction:column; gap:.4rem; padding:.5rem 0; }
+  .header-nav { width:100%; max-width:100%; flex-basis:100%; flex-wrap:wrap; justify-content:flex-start; gap:.5rem .75rem; padding:.3rem 0; scroll-padding-inline:1rem; overflow:visible; }
   .header-nav a { font-size:.84rem; }
 }
 .policy-card .evidence-method { grid-column:3; align-self:start; }
 .policy-card .evidence-method p { margin:.1rem 0 0; font-size:.82rem; line-height:1.42; }
 .policy-card .proposed-action { margin-top:1.1rem; padding-top:.75rem; }
+@media (max-width:760px) {
+  .story-metrics, .state-metrics, .age-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .finding-action-grid { grid-template-columns:minmax(0,1fr); }
+  .chapter-deck { white-space:normal; }
+}
 @media (max-width:800px) {
   .policy-card .evidence-method { grid-column:auto; }
 }
@@ -2849,3 +2231,31 @@ body { font-size:18px; }
   .policy-card .evidence-method { grid-column:1; }
 }
 
+@media (max-width:800px) {
+  #supplementary.state-story .state-chart-grid { grid-template-columns:minmax(0,1fr); height:auto; width:100%; min-width:0; }
+  #supplementary.state-story .state-chart-grid > * { width:100%; min-width:0; }
+  #supplementary.state-story .chart-panel { min-height:330px; width:100%; min-width:0; }
+  #supplementary.state-story #jurisdiction-user-bars-chart { min-height:320px; width:100%; min-width:0; }
+}
+
+@media (max-width:800px) {
+  #national-chart, #jurisdiction-map-chart, #jurisdiction-user-bars-chart,
+  #age-life-chart, #age-band-chart { width:100%; min-width:0; max-width:100%; }
+  #national-chart > svg, #jurisdiction-map-chart > svg, #jurisdiction-user-bars-chart > svg,
+  #age-life-chart > svg, #age-band-chart > svg {
+    display:block; width:100%; min-width:0; max-width:100%; height:100%;
+  }
+  #cyclist-dashboard .age-chart-panel, #cyclist-dashboard .age-chart-panel-body,
+  #cyclist-dashboard .donut-content { width:100%; min-width:0; max-width:100%; }
+  #cyclist-dashboard .age-chart-panel-body .donut-content { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(260px,1fr) auto; }
+  #cyclist-dashboard .donut-content > .story-chart { width:100%; min-width:0; max-width:100%; }
+  #cyclist-dashboard .age-donut-legend { width:100%; min-width:0; max-width:100%; }
+  .story-references a { overflow-wrap:anywhere; word-break:break-word; }
+}
+
+@media (min-width:1000px) and (min-height:600px) {
+  #priority-story .chart-stage { height:clamp(440px,58svh,680px); min-height:440px; }
+  #priority-story #national-chart > svg { min-height:100%; }
+  #supplementary.state-story .state-chart-grid { min-height:clamp(390px,48svh,560px); }
+  #jurisdiction-user-bars-chart { min-height:clamp(350px,44svh,520px); }
+}

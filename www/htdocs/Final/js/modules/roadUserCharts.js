@@ -24,10 +24,11 @@ export function frame(id, height, label) {
     const container = document.getElementById(id);
     container.replaceChildren();
     const width = chartWidth(container);
-    const svg = d3.select(container).append('svg').attr('viewBox', `0 0 ${width} ${height}`)
+    const measuredHeight = Math.max(180, Math.round(container.getBoundingClientRect().height || height));
+    const svg = d3.select(container).append('svg').attr('viewBox', `0 0 ${width} ${measuredHeight}`).attr('preserveAspectRatio', 'none')
         .attr('role', 'img').attr('aria-label', label).attr('class', 'story-svg');
     svg.append('title').text(label);
-    return { svg, width, height };
+    return { svg, width, height: measuredHeight };
 }
 export function horizontalAxis(svg, x, y, width, margin, title) {
     svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${margin.top})`)

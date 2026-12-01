@@ -53,6 +53,38 @@ async function start() {
     renderAll();
     window.ROAD_STORY_READY = true;
     let timer;
-    window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(renderAll,160);},{passive:true});
+    const updateHeaderHeight=()=>{
+        const header=document.querySelector('.site-header');
+        document.documentElement.style.setProperty('--header-h',`${Math.ceil(header.getBoundingClientRect().height)}px`);
+    };
+    const chartNodes=[...document.querySelectorAll('#national-chart,#jurisdiction-map-chart,#jurisdiction-user-bars-chart,#age-life-chart,#age-band-chart')];
+    let lastSizeKey='';
+    const redrawCharts=()=>{clearTimeout(timer);timer=setTimeout(()=>{
+        updateHeaderHeight();
+        const header=document.querySelector('.site-header').getBoundingClientRect();
+        const dimensions=chartNodes.flatMap(node=>{const rect=node.getBoundingClientRect();return rect.width>0&&rect.height>0?[Math.round(rect.width),Math.round(rect.height)]:[];});
+        const key=[Math.round(header.width),Math.round(header.height),...dimensions].join('x');
+        if(key===lastSizeKey)return;
+        lastSizeKey=key;
+        renderNationalTrend();
+        renderRoadUserComposition();
+        renderDemographics();
+    },180);};
+    if ('ResizeObserver' in window) {
+        const observer=new ResizeObserver(entries=>{
+            if(entries.some(entry=>entry.contentRect.width>0))redrawCharts();
+        });
+        chartNodes.forEach(node=>observer.observe(node));
+        document.querySelectorAll('.chart-stage,.state-chart-grid,.age-chart-panel-body').forEach(node=>observer.observe(node));
+        const header=document.querySelector('.site-header');
+        observer.observe(header);
+        observer.observe(document.querySelector('.header-inner'));
+        observer.observe(document.querySelector('.header-nav'));
+        observer.observe(document.querySelector('.page-shell'));
+    }
+    updateHeaderHeight();
+    window.addEventListener('resize',()=>{updateHeaderHeight();redrawCharts();},{passive:true});
+    window.visualViewport?.addEventListener('resize',()=>{updateHeaderHeight();redrawCharts();},{passive:true});
+    document.fonts?.ready.then(()=>{updateHeaderHeight();redrawCharts();});
 }
 start().catch(error => reportError(error.message));

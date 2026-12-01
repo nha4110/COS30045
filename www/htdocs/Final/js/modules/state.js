@@ -321,7 +321,7 @@ export const annotationLabels = {
     }
     export function chartWidth(element) {
         const measured = element.getBoundingClientRect().width || element.parentElement?.getBoundingClientRect().width || element.clientWidth;
-        return Math.max(320, Math.floor(measured || 0));
+        return Math.max(240, Math.floor(measured || 0));
     }
     export function addAxes(svg, x, y, width, height, margin, yLabel) {
         svg.append("g")
