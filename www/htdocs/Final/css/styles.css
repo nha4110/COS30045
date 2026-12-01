@@ -2259,3 +2259,7 @@ body { font-size:clamp(1rem, 1.1vw, 1.125rem); }
   #supplementary.state-story .state-chart-grid { min-height:clamp(390px,48svh,560px); }
   #jurisdiction-user-bars-chart { min-height:clamp(350px,44svh,520px); }
 }
+
+/* Keep the data notes close to the references instead of filling a story viewport. */
+.story-references { min-height:0; margin-bottom:.75rem; }
+#data-notes.editorial-notes { margin-top:0; }
